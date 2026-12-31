@@ -1,0 +1,3378 @@
+[
+  {
+    "slug": "ongkir",
+    "operations": [
+      {
+        "operationId": "get-areas",
+        "method": "GET",
+        "path": "/areas",
+        "health": {
+          "query": {
+            "input": "antapani"
+          }
+        }
+      },
+      {
+        "operationId": "get-rates",
+        "method": "GET",
+        "path": "/rates",
+        "health": {
+          "query": {
+            "origin_area_id": "IDNP9IDNC22IDND2064IDZ40394",
+            "destination_area_id": "IDNP9IDNC22IDND2013IDZ40291",
+            "items": "[{\"weight\":\"1000\",\"height\":\"1\",\"length\":\"1\",\"width\":\"1\"}]"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "stock-photos-videos",
+    "operations": [
+      {
+        "operationId": "get_photos",
+        "method": "GET",
+        "path": "/get_photos",
+        "health": {
+          "query": {
+            "query": "nature"
+          }
+        }
+      },
+      {
+        "operationId": "get_videos",
+        "method": "GET",
+        "path": "/get_videos",
+        "health": {
+          "query": {
+            "query": "nature"
+          }
+        }
+      },
+      {
+        "operationId": "get_media_detail",
+        "method": "GET",
+        "path": "/get_media_detail",
+        "health": {
+          "query": {
+            "id": "2014422"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "travel-places",
+    "operations": [
+      {
+        "operationId": "typeahead",
+        "method": "GET",
+        "path": "/typeahead",
+        "health": {
+          "query": {
+            "query": "bandung",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      },
+      {
+        "operationId": "search_listings",
+        "method": "GET",
+        "path": "/search_listings",
+        "health": {
+          "query": {
+            "geoId": "297704",
+            "contentType": "restaurant",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      },
+      {
+        "operationId": "get_details",
+        "method": "GET",
+        "path": "/get_details",
+        "health": {
+          "query": {
+            "contentId": "3257737",
+            "contentType": "attraction",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      },
+      {
+        "operationId": "get_media_gallery",
+        "method": "GET",
+        "path": "/get_media_gallery",
+        "health": {
+          "query": {
+            "locationIdStr": "21261955",
+            "galleryConfig": "mvqa",
+            "offset": "0",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      },
+      {
+        "operationId": "get_poi_reviews",
+        "method": "GET",
+        "path": "/get_poi_reviews",
+        "health": {
+          "query": {
+            "detailId": "3257737",
+            "contentType": "attraction",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      },
+      {
+        "operationId": "get_poi_amenities",
+        "method": "GET",
+        "path": "/get_poi_amenities",
+        "health": {
+          "query": {
+            "contentId": "21261955",
+            "contentType": "hotel",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      },
+      {
+        "operationId": "get_poi_full_about",
+        "method": "GET",
+        "path": "/get_poi_full_about",
+        "health": {
+          "query": {
+            "contentId": "23023329",
+            "contentType": "restaurant",
+            "currency": "USD",
+            "lang": "en_US"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "app-reviews",
+    "operations": [
+      {
+        "operationId": "get_app_store_reviews",
+        "method": "GET",
+        "path": "/get_app_store_reviews",
+        "health": {
+          "query": {
+            "id": "551587254",
+            "country": "id",
+            "sort": "RECENT",
+            "page": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_play_store_reviews",
+        "method": "GET",
+        "path": "/get_play_store_reviews",
+        "health": {
+          "query": {
+            "appId": "id.bmri.livin",
+            "sort": "RATING",
+            "lang": "id",
+            "country": "id",
+            "num": "1",
+            "rating": "1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "football",
+    "operations": [
+      {
+        "operationId": "get_live_events",
+        "method": "GET",
+        "path": "/live-events",
+        "health": {}
+      },
+      {
+        "operationId": "get_events",
+        "method": "GET",
+        "path": "/events",
+        "health": {
+          "query": {
+            "date": "2026-12-24"
+          }
+        }
+      },
+      {
+        "operationId": "get_config_tree",
+        "method": "GET",
+        "path": "/config-tree",
+        "health": {}
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_markets",
+        "method": "GET",
+        "path": "/match-markets",
+        "health": {
+          "query": {
+            "matchId": "72221516"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "72221496"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "42",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "42"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "42",
+            "opponentUid": "35",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "42",
+            "limit": "2"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "42"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_usual_lineup",
+        "method": "GET",
+        "path": "/team-usual-lineup",
+        "health": {
+          "query": {
+            "teamUid": "42",
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "35",
+            "teamUid2": "42"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_form_table",
+        "method": "GET",
+        "path": "/season-form-table",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_top_cards",
+        "method": "GET",
+        "path": "/season-top-cards",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_top_goals",
+        "method": "GET",
+        "path": "/season-top-goals",
+        "health": {
+          "query": {
+            "seasonId": "140756",
+            "teamUid": "7"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_top_assists",
+        "method": "GET",
+        "path": "/season-top-assists",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "140756",
+            "teamUid": "42",
+            "limit": "-1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_injuries",
+        "method": "GET",
+        "path": "/season-injuries",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "140756",
+            "teamUids": "35/42"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venue_stats",
+        "method": "GET",
+        "path": "/season-venue-stats",
+        "health": {
+          "query": {
+            "venueId": "624",
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "140756",
+            "teamUid": "42"
+          }
+        }
+      },
+      {
+        "operationId": "get_referee_season_stats",
+        "method": "GET",
+        "path": "/referee-season-stats",
+        "health": {
+          "query": {
+            "refereeId": "138289",
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_over_under",
+        "method": "GET",
+        "path": "/season-over-under",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "17"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "140756",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "17"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_goals",
+        "method": "GET",
+        "path": "/season-goals",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_cup_brackets",
+        "method": "GET",
+        "path": "/cup-brackets",
+        "health": {
+          "query": {
+            "cupId": "93303"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_season_fixtures",
+        "method": "GET",
+        "path": "/livescore-season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_unique_team_stats",
+        "method": "GET",
+        "path": "/season-unique-team-stats",
+        "health": {
+          "query": {
+            "seasonId": "140756"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "140756",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "17"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "basketball",
+    "operations": [
+      {
+        "operationId": "get_basketball_leagues",
+        "method": "GET",
+        "path": "/leagues",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_matches",
+        "method": "GET",
+        "path": "/matches",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_navigation",
+        "method": "GET",
+        "path": "/match-navigation",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_fixtures",
+        "method": "GET",
+        "path": "/livescore-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "73720066"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "3429",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "3429"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "3429",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "3429"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_usual_lineup",
+        "method": "GET",
+        "path": "/team-usual-lineup",
+        "health": {
+          "query": {
+            "teamUid": "3429",
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "3429",
+            "opponentUid": "3437",
+            "count": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "3429",
+            "teamUid2": "3437"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_scoring",
+        "method": "GET",
+        "path": "/season-scoring",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "142074",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "142074",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_over_under",
+        "method": "GET",
+        "path": "/season-over-under",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "142074",
+            "teamUid": "3437"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "142074",
+            "teamUid": "3437",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "142074",
+            "teamUids": "3429/3437"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_unique_team_stats",
+        "method": "GET",
+        "path": "/season-unique-team-stats",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "142074"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "132"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "132"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "132"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "volleyball",
+    "operations": [
+      {
+        "operationId": "get_volleyball_leagues",
+        "method": "GET",
+        "path": "/leagues",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_matches",
+        "method": "GET",
+        "path": "/matches",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_navigation",
+        "method": "GET",
+        "path": "/match-navigation",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_fixtures",
+        "method": "GET",
+        "path": "/livescore-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "75360866"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "121060",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "121060"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "121060",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "121060"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "121060",
+            "opponentUid": "46533",
+            "count": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "121060",
+            "teamUid2": "46533"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_scoring",
+        "method": "GET",
+        "path": "/season-scoring",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "147118",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "147118",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_over_under",
+        "method": "GET",
+        "path": "/season-over-under",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "147118",
+            "teamUid": "46533"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "147118",
+            "teamUid": "46533",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "147118",
+            "teamUids": "121060/46533"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_unique_team_stats",
+        "method": "GET",
+        "path": "/season-unique-team-stats",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "147118"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "1468"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "1468"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "1468"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "tennis",
+    "operations": [
+      {
+        "operationId": "get_tennis_leagues",
+        "method": "GET",
+        "path": "/leagues",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_matches",
+        "method": "GET",
+        "path": "/matches",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_navigation",
+        "method": "GET",
+        "path": "/match-navigation",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_fixtures",
+        "method": "GET",
+        "path": "/livescore-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "78140430"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "798688",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "798688"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "798688",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "798688"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "798688",
+            "opponentUid": "1392364",
+            "count": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "798688",
+            "teamUid2": "1392364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_scoring",
+        "method": "GET",
+        "path": "/season-scoring",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "149500",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "149500",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "149500",
+            "teamUid": "1392364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "149500",
+            "teamUid": "1392364",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "149500",
+            "teamUids": "798688/1392364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "149500"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "54486"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "54486"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "54486"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "baseball",
+    "operations": [
+      {
+        "operationId": "get_baseball_leagues",
+        "method": "GET",
+        "path": "/leagues",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_matches",
+        "method": "GET",
+        "path": "/matches",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_navigation",
+        "method": "GET",
+        "path": "/match-navigation",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_fixtures",
+        "method": "GET",
+        "path": "/livescore-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "73667998"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "299848",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "299848"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "299848",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "299848"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "299848",
+            "opponentUid": "299840",
+            "count": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "299848",
+            "teamUid2": "299840"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_scoring",
+        "method": "GET",
+        "path": "/season-scoring",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "145364",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "145364",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_over_under",
+        "method": "GET",
+        "path": "/season-over-under",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "145364",
+            "teamUid": "299840"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "145364",
+            "teamUid": "299840",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "145364",
+            "teamUids": "299848/299840"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_unique_team_stats",
+        "method": "GET",
+        "path": "/season-unique-team-stats",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "145364"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "14602"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "14602"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "14602"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ice-hockey",
+    "operations": [
+      {
+        "operationId": "get_ice_hockey_leagues",
+        "method": "GET",
+        "path": "/leagues",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_matches",
+        "method": "GET",
+        "path": "/matches",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_navigation",
+        "method": "GET",
+        "path": "/match-navigation",
+        "health": {
+          "query": {
+            "date": "2026-12-28"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_fixtures",
+        "method": "GET",
+        "path": "/livescore-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "73238754"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "3919",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "3919"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "3919",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "3919"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "3919",
+            "opponentUid": "460071",
+            "count": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "3919",
+            "teamUid2": "460071"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_scoring",
+        "method": "GET",
+        "path": "/season-scoring",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "142508",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "142508",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_over_under",
+        "method": "GET",
+        "path": "/season-over-under",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "142508",
+            "teamUid": "460071"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "142508",
+            "teamUid": "460071",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "142508",
+            "teamUids": "3919/460071"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_unique_team_stats",
+        "method": "GET",
+        "path": "/season-unique-team-stats",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "142508"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "256"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "256"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "256"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "handball",
+    "operations": [
+      {
+        "operationId": "get_handball_leagues",
+        "method": "GET",
+        "path": "/leagues",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_matches",
+        "method": "GET",
+        "path": "/matches",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_navigation",
+        "method": "GET",
+        "path": "/match-navigation",
+        "health": {
+          "query": {
+            "date": "2026-12-20"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_fixtures",
+        "method": "GET",
+        "path": "/season-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_livescore_fixtures",
+        "method": "GET",
+        "path": "/livescore-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_info",
+        "method": "GET",
+        "path": "/match-info",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_stats",
+        "method": "GET",
+        "path": "/match-stats",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_detailed_stats",
+        "method": "GET",
+        "path": "/match-detailed-stats",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details",
+        "method": "GET",
+        "path": "/match-details",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_details_extended",
+        "method": "GET",
+        "path": "/match-details-extended",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline",
+        "method": "GET",
+        "path": "/match-timeline",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_timeline_delta",
+        "method": "GET",
+        "path": "/match-timeline-delta",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_squads",
+        "method": "GET",
+        "path": "/match-squads",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_situations",
+        "method": "GET",
+        "path": "/match-situations",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_form",
+        "method": "GET",
+        "path": "/match-form",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_head2head",
+        "method": "GET",
+        "path": "/match-head2head",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_match_table_slice",
+        "method": "GET",
+        "path": "/match-table-slice",
+        "health": {
+          "query": {
+            "matchId": "73110942"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx",
+        "method": "GET",
+        "path": "/team-lastx",
+        "health": {
+          "query": {
+            "teamUid": "4112",
+            "count": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_lastx_extended",
+        "method": "GET",
+        "path": "/team-lastx-extended",
+        "health": {
+          "query": {
+            "teamUid": "4112"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_nextx",
+        "method": "GET",
+        "path": "/team-nextx",
+        "health": {
+          "query": {
+            "teamUid": "4112",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_streaks",
+        "method": "GET",
+        "path": "/team-streaks",
+        "health": {
+          "query": {
+            "teamUid": "4112"
+          }
+        }
+      },
+      {
+        "operationId": "get_team_versus_recent",
+        "method": "GET",
+        "path": "/team-versus-recent",
+        "health": {
+          "query": {
+            "teamUid": "4112",
+            "opponentUid": "826694",
+            "count": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get_h2h_versus",
+        "method": "GET",
+        "path": "/h2h-versus",
+        "health": {
+          "query": {
+            "teamUid1": "4112",
+            "teamUid2": "826694"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_tables",
+        "method": "GET",
+        "path": "/season-tables",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_teams",
+        "method": "GET",
+        "path": "/season-teams",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_league_summary",
+        "method": "GET",
+        "path": "/season-league-summary",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_scoring",
+        "method": "GET",
+        "path": "/season-scoring",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_lastx",
+        "method": "GET",
+        "path": "/season-lastx",
+        "health": {
+          "query": {
+            "seasonId": "144562",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_next_matches",
+        "method": "GET",
+        "path": "/season-next-matches",
+        "health": {
+          "query": {
+            "seasonId": "144562",
+            "sportDay": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_over_under",
+        "method": "GET",
+        "path": "/season-over-under",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_fixtures",
+        "method": "GET",
+        "path": "/season-team-fixtures",
+        "health": {
+          "query": {
+            "seasonId": "144562",
+            "teamUid": "826694"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_scoring_conceding",
+        "method": "GET",
+        "path": "/season-team-scoring-conceding",
+        "health": {
+          "query": {
+            "seasonId": "144562",
+            "teamUid": "826694",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_team_position_history",
+        "method": "GET",
+        "path": "/season-team-position-history",
+        "health": {
+          "query": {
+            "seasonId": "144562",
+            "teamUids": "4112/826694"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_unique_team_stats",
+        "method": "GET",
+        "path": "/season-unique-team-stats",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_season_venues",
+        "method": "GET",
+        "path": "/season-venues",
+        "health": {
+          "query": {
+            "seasonId": "144562"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_info",
+        "method": "GET",
+        "path": "/unique-tournament-info",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "25705"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons",
+        "method": "GET",
+        "path": "/unique-tournament-seasons",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "25705"
+          }
+        }
+      },
+      {
+        "operationId": "get_unique_tournament_seasons_winners",
+        "method": "GET",
+        "path": "/unique-tournament-seasons-winners",
+        "health": {
+          "query": {
+            "uniqueTournamentId": "25705"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "youtube-transcripts",
+    "operations": [
+      {
+        "operationId": "get-transcript-languages",
+        "method": "GET",
+        "path": "/transcript-languages",
+        "health": {
+          "query": {
+            "videoId": "feu5PQvoCiA"
+          }
+        }
+      },
+      {
+        "operationId": "get-transcript",
+        "method": "GET",
+        "path": "/transcript",
+        "health": {
+          "query": {
+            "videoId": "feu5PQvoCiA",
+            "languages": "en"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "stock-svg",
+    "operations": [
+      {
+        "operationId": "search_icons",
+        "method": "GET",
+        "path": "/search-icons",
+        "health": {
+          "query": {
+            "term": "hotel",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "list_collections",
+        "method": "GET",
+        "path": "/list-collections",
+        "health": {
+          "query": {
+            "offset": "0"
+          }
+        }
+      },
+      {
+        "operationId": "get_collection",
+        "method": "GET",
+        "path": "/get-collection",
+        "health": {
+          "query": {
+            "slug": "travel-services-line-icons",
+            "offset": "0",
+            "limit": "5"
+          }
+        }
+      },
+      {
+        "operationId": "get_icon",
+        "method": "GET",
+        "path": "/get-icon",
+        "health": {
+          "query": {
+            "id": "544792",
+            "slug": "hotel"
+          }
+        }
+      },
+      {
+        "operationId": "get_svg",
+        "method": "GET",
+        "path": "/get-svg",
+        "health": {
+          "query": {
+            "id": "544792",
+            "slug": "hotel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "stock-sfx-music",
+    "operations": [
+      {
+        "operationId": "search_music",
+        "method": "GET",
+        "path": "/search-music",
+        "health": {
+          "query": {
+            "query": "dark",
+            "limit": "1"
+          }
+        }
+      },
+      {
+        "operationId": "search_sfx",
+        "method": "GET",
+        "path": "/search-sfx",
+        "health": {
+          "query": {
+            "query": "explosion",
+            "limit": "1"
+          }
+        }
+      },
+      {
+        "operationId": "get_audio_detail",
+        "method": "GET",
+        "path": "/get-audio-detail",
+        "health": {
+          "query": {
+            "id": "171871",
+            "name": "Deep Low Whoosh"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "text-to-speech",
+    "operations": [
+      {
+        "operationId": "list_languages",
+        "method": "GET",
+        "path": "/languages",
+        "health": {}
+      },
+      {
+        "operationId": "list_voices",
+        "method": "GET",
+        "path": "/voices",
+        "health": {
+          "query": {
+            "language_code": "en-US"
+          }
+        }
+      },
+      {
+        "operationId": "generate_speech",
+        "method": "POST",
+        "path": "/generate",
+        "health": {
+          "body": {
+            "voice_id": "v1_95ac5b987a54",
+            "text": "Ok."
+          }
+        }
+      },
+      {
+        "operationId": "download_audio",
+        "method": "GET",
+        "path": "/audio",
+        "health": {
+          "query": {
+            "token": "health"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "airbnb",
+    "operations": [
+      {
+        "operationId": "search-stays",
+        "method": "GET",
+        "path": "/stays",
+        "health": {
+          "query": {
+            "location": "Paris, France",
+            "currency": "USD"
+          }
+        }
+      },
+      {
+        "operationId": "listing-details",
+        "method": "GET",
+        "path": "/listings/{id}",
+        "health": {
+          "params": {
+            "id": "1656449891259424709"
+          }
+        }
+      },
+      {
+        "operationId": "listing-availability",
+        "method": "GET",
+        "path": "/listings/{id}/availability",
+        "health": {
+          "params": {
+            "id": "1656449891259424709"
+          }
+        }
+      },
+      {
+        "operationId": "listing-reviews",
+        "method": "GET",
+        "path": "/listings/{id}/reviews",
+        "health": {
+          "params": {
+            "id": "1656449891259424709"
+          }
+        }
+      },
+      {
+        "operationId": "listing-photos",
+        "method": "GET",
+        "path": "/listings/{id}/photos",
+        "health": {
+          "params": {
+            "id": "1656449891259424709"
+          }
+        }
+      },
+      {
+        "operationId": "listing-policies",
+        "method": "GET",
+        "path": "/listings/{id}/policies",
+        "health": {
+          "params": {
+            "id": "1656449891259424709"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "slug": "stock-market",
+    "operations": [
+      {
+        "operationId": "search-stocks",
+        "method": "GET",
+        "path": "/search",
+        "health": {
+          "query": {
+            "q": "NVDA",
+            "limit": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get-quotes",
+        "method": "GET",
+        "path": "/quotes",
+        "health": {
+          "query": {
+            "symbols": "NVDA,AAPL"
+          }
+        }
+      },
+      {
+        "operationId": "get-price-chart",
+        "method": "GET",
+        "path": "/chart/{symbol}",
+        "health": {
+          "params": {
+            "symbol": "NVDA"
+          },
+          "query": {
+            "range": "1mo",
+            "maxPoints": "60"
+          }
+        }
+      },
+      {
+        "operationId": "get-company-summary",
+        "method": "GET",
+        "path": "/summary/{symbol}",
+        "health": {
+          "params": {
+            "symbol": "NVDA"
+          },
+          "query": {
+            "descriptionLimit": "300"
+          }
+        }
+      },
+      {
+        "operationId": "get-analyst-view",
+        "method": "GET",
+        "path": "/analysis/{symbol}",
+        "health": {
+          "params": {
+            "symbol": "NVDA"
+          },
+          "query": {
+            "ratingsLimit": "3",
+            "eventsLimit": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get-financials",
+        "method": "GET",
+        "path": "/financials/{symbol}",
+        "health": {
+          "params": {
+            "symbol": "NVDA"
+          },
+          "query": {
+            "filingsLimit": "3",
+            "holdersLimit": "3"
+          }
+        }
+      },
+      {
+        "operationId": "get-stock-news",
+        "method": "GET",
+        "path": "/news/{symbol}",
+        "health": {
+          "params": {
+            "symbol": "NVDA"
+          },
+          "query": {
+            "limit": "3"
+          }
+        }
+      }
+    ]
+  }
+]

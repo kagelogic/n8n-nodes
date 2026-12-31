@@ -53,9 +53,33 @@ npm run dev
 
 `n8n-node dev` starts n8n with the package loaded. From n8n 3.0 it uses Docker or Podman; the current stable n8n 2.50.x path may use a local n8n instance started with `N8N_DEV_RELOAD=true`.
 
+## Generation and live proof
+
+A new service is generated from its public OpenAPI contract and the service metadata in
+`scripts/services.json`:
+
+```sh
+npm run extract -- <slug>
+npm run generate
+```
+
+`extract` writes `models/<slug>.json`; `generate` writes the package. The live runner uses the
+health-derived inputs in `fixture/health.json`:
+
+```sh
+node scripts/e2e-live.mjs --slug=<slug>
+```
+
+It reads the API key from `E2E_API_KEY_FILE` or `/tmp/opencode/prod_api_key` and never prints the key
+or response bodies. Run the package build/lint/test, `check:patterns`, the npm 11 community scan, and a
+local n8n load before publishing.
+
 ## Publication
 
 Packages are published to npm from GitHub Actions with provenance. Do not publish from a local machine.
+A brand-new package needs a one-time short-lived `NPM_TOKEN` bootstrap because npm trusted publishing
+requires the package to exist; after the first publish configure `npm trust` and delete the secret.
+Push release tags one at a time, or dispatch `publish.yml` with the tag.
 
 ## License
 

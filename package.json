@@ -12,6 +12,7 @@
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "check:patterns": "node scripts/check-patterns.mjs",
+    "extract": "node scripts/extract-openapi.mjs",
     "generate": "node scripts/generate.mjs"
   },
   "engines": {
