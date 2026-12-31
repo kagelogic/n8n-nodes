@@ -1,0 +1,28 @@
+{
+  "service": "stock-sfx-music",
+  "baseUrl": "https://api.kagelogic.com/v1/stock-sfx-music",
+  "operationCount": 3,
+  "operations": [
+    {
+      "operationId": "search_music",
+      "method": "GET",
+      "path": "/search-music",
+      "summary": "Search stock music",
+      "resource": "default"
+    },
+    {
+      "operationId": "search_sfx",
+      "method": "GET",
+      "path": "/search-sfx",
+      "summary": "Search stock sound effects",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_audio_detail",
+      "method": "GET",
+      "path": "/get-audio-detail",
+      "summary": "Get stock audio detail and media",
+      "resource": "default"
+    }
+  ]
+}

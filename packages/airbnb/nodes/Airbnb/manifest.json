@@ -1,0 +1,49 @@
+{
+  "service": "airbnb",
+  "baseUrl": "https://api.kagelogic.com/v1/airbnb",
+  "operationCount": 6,
+  "operations": [
+    {
+      "operationId": "search-stays",
+      "method": "GET",
+      "path": "/stays",
+      "summary": "Search vacation-rental stays",
+      "resource": "default"
+    },
+    {
+      "operationId": "listing-details",
+      "method": "GET",
+      "path": "/listings/{id}",
+      "summary": "Read vacation-rental listing details",
+      "resource": "default"
+    },
+    {
+      "operationId": "listing-availability",
+      "method": "GET",
+      "path": "/listings/{id}/availability",
+      "summary": "Read a listing's availability calendar",
+      "resource": "default"
+    },
+    {
+      "operationId": "listing-reviews",
+      "method": "GET",
+      "path": "/listings/{id}/reviews",
+      "summary": "Read a listing's reviews",
+      "resource": "default"
+    },
+    {
+      "operationId": "listing-photos",
+      "method": "GET",
+      "path": "/listings/{id}/photos",
+      "summary": "List a listing's photos",
+      "resource": "default"
+    },
+    {
+      "operationId": "listing-policies",
+      "method": "GET",
+      "path": "/listings/{id}/policies",
+      "summary": "Read a listing's policies",
+      "resource": "default"
+    }
+  ]
+}

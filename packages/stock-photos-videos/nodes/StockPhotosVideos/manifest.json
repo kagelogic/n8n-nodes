@@ -1,0 +1,28 @@
+{
+  "service": "stock-photos-videos",
+  "baseUrl": "https://api.kagelogic.com/v1/stock-photos-videos",
+  "operationCount": 3,
+  "operations": [
+    {
+      "operationId": "get_photos",
+      "method": "GET",
+      "path": "/get_photos",
+      "summary": "Search stock photos",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_videos",
+      "method": "GET",
+      "path": "/get_videos",
+      "summary": "Search stock videos",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_media_detail",
+      "method": "GET",
+      "path": "/get_media_detail",
+      "summary": "Get stock media detail and download link",
+      "resource": "default"
+    }
+  ]
+}

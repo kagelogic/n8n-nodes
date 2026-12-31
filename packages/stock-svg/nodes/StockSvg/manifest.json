@@ -1,0 +1,42 @@
+{
+  "service": "stock-svg",
+  "baseUrl": "https://api.kagelogic.com/v1/stock-svg",
+  "operationCount": 5,
+  "operations": [
+    {
+      "operationId": "search_icons",
+      "method": "GET",
+      "path": "/search-icons",
+      "summary": "Search SVG icons",
+      "resource": "default"
+    },
+    {
+      "operationId": "list_collections",
+      "method": "GET",
+      "path": "/list-collections",
+      "summary": "List SVG icon collections",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_collection",
+      "method": "GET",
+      "path": "/get-collection",
+      "summary": "List icons in a collection",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_icon",
+      "method": "GET",
+      "path": "/get-icon",
+      "summary": "Get SVG icon metadata",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_svg",
+      "method": "GET",
+      "path": "/get-svg",
+      "summary": "Get sanitized SVG markup",
+      "resource": "default"
+    }
+  ]
+}

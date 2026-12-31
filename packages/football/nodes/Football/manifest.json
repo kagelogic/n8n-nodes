@@ -1,0 +1,343 @@
+{
+  "service": "football",
+  "baseUrl": "https://api.kagelogic.com/v1/football",
+  "operationCount": 48,
+  "operations": [
+    {
+      "operationId": "get_live_events",
+      "method": "GET",
+      "path": "/live-events",
+      "summary": "Get live football events",
+      "resource": "live"
+    },
+    {
+      "operationId": "get_events",
+      "method": "GET",
+      "path": "/events",
+      "summary": "Get football events for a date",
+      "resource": "live"
+    },
+    {
+      "operationId": "get_config_tree",
+      "method": "GET",
+      "path": "/config-tree",
+      "summary": "Get football competition categories",
+      "resource": "tournament"
+    },
+    {
+      "operationId": "get_match_info",
+      "method": "GET",
+      "path": "/match-info",
+      "summary": "Get match context and venue",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_stats",
+      "method": "GET",
+      "path": "/match-stats",
+      "summary": "Get match overview and history links",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_form",
+      "method": "GET",
+      "path": "/match-form",
+      "summary": "Get match team form",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_table_slice",
+      "method": "GET",
+      "path": "/match-table-slice",
+      "summary": "Get match standings context",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_markets",
+      "method": "GET",
+      "path": "/match-markets",
+      "summary": "Get match betting markets",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_timeline",
+      "method": "GET",
+      "path": "/match-timeline",
+      "summary": "Get full match timeline",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_timeline_delta",
+      "method": "GET",
+      "path": "/match-timeline-delta",
+      "summary": "Get match timeline delta",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_situations",
+      "method": "GET",
+      "path": "/match-situations",
+      "summary": "Get match situation points",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_details",
+      "method": "GET",
+      "path": "/match-details",
+      "summary": "Get match team stat totals",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_details_extended",
+      "method": "GET",
+      "path": "/match-details-extended",
+      "summary": "Get match stat totals and period splits",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_detailed_stats",
+      "method": "GET",
+      "path": "/match-detailed-stats",
+      "summary": "Get per-player match statistics",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_squads",
+      "method": "GET",
+      "path": "/match-squads",
+      "summary": "Get match lineups and substitutions",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_match_head2head",
+      "method": "GET",
+      "path": "/match-head2head",
+      "summary": "Get match head-to-head context",
+      "resource": "match"
+    },
+    {
+      "operationId": "get_team_lastx",
+      "method": "GET",
+      "path": "/team-lastx",
+      "summary": "Get a team's recent matches",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_team_lastx_extended",
+      "method": "GET",
+      "path": "/team-lastx-extended",
+      "summary": "Get a team's extended recent matches",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_team_versus_recent",
+      "method": "GET",
+      "path": "/team-versus-recent",
+      "summary": "Get recent meetings between two teams",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_team_nextx",
+      "method": "GET",
+      "path": "/team-nextx",
+      "summary": "Get a team's upcoming matches",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_team_streaks",
+      "method": "GET",
+      "path": "/team-streaks",
+      "summary": "Get a team's streaks and form",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_team_usual_lineup",
+      "method": "GET",
+      "path": "/team-usual-lineup",
+      "summary": "Get a team's usual lineup",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_h2h_versus",
+      "method": "GET",
+      "path": "/h2h-versus",
+      "summary": "Get head-to-head history between two teams",
+      "resource": "team"
+    },
+    {
+      "operationId": "get_season_tables",
+      "method": "GET",
+      "path": "/season-tables",
+      "summary": "Get competition standings tables",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_form_table",
+      "method": "GET",
+      "path": "/season-form-table",
+      "summary": "Get competition form table",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_top_cards",
+      "method": "GET",
+      "path": "/season-top-cards",
+      "summary": "Get season card leaders",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_top_goals",
+      "method": "GET",
+      "path": "/season-top-goals",
+      "summary": "Get season top goalscorers",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_top_assists",
+      "method": "GET",
+      "path": "/season-top-assists",
+      "summary": "Get season top assist providers",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_team_scoring_conceding",
+      "method": "GET",
+      "path": "/season-team-scoring-conceding",
+      "summary": "Get team scoring and conceding profile",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_injuries",
+      "method": "GET",
+      "path": "/season-injuries",
+      "summary": "Get season injuries and suspensions",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_team_position_history",
+      "method": "GET",
+      "path": "/season-team-position-history",
+      "summary": "Get weekly league position history",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_venue_stats",
+      "method": "GET",
+      "path": "/season-venue-stats",
+      "summary": "Get venue statistics for a season",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_team_fixtures",
+      "method": "GET",
+      "path": "/season-team-fixtures",
+      "summary": "Get a team's season fixtures",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_referee_season_stats",
+      "method": "GET",
+      "path": "/referee-season-stats",
+      "summary": "Get referee season statistics",
+      "resource": "tournament"
+    },
+    {
+      "operationId": "get_season_over_under",
+      "method": "GET",
+      "path": "/season-over-under",
+      "summary": "Get season over/under goal statistics",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_unique_tournament_info",
+      "method": "GET",
+      "path": "/unique-tournament-info",
+      "summary": "Get tournament metadata",
+      "resource": "tournament"
+    },
+    {
+      "operationId": "get_season_teams",
+      "method": "GET",
+      "path": "/season-teams",
+      "summary": "Get teams and structure for a season",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_next_matches",
+      "method": "GET",
+      "path": "/season-next-matches",
+      "summary": "Get upcoming season matches",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_unique_tournament_seasons",
+      "method": "GET",
+      "path": "/unique-tournament-seasons",
+      "summary": "Get seasons for a tournament",
+      "resource": "tournament"
+    },
+    {
+      "operationId": "get_season_venues",
+      "method": "GET",
+      "path": "/season-venues",
+      "summary": "Get season venues",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_fixtures",
+      "method": "GET",
+      "path": "/season-fixtures",
+      "summary": "Get all season fixtures",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_league_summary",
+      "method": "GET",
+      "path": "/season-league-summary",
+      "summary": "Get league summary metrics",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_goals",
+      "method": "GET",
+      "path": "/season-goals",
+      "summary": "Get season goal timing statistics",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_cup_brackets",
+      "method": "GET",
+      "path": "/cup-brackets",
+      "summary": "Get cup bracket",
+      "resource": "tournament"
+    },
+    {
+      "operationId": "get_livescore_season_fixtures",
+      "method": "GET",
+      "path": "/livescore-season-fixtures",
+      "summary": "Get live-score season fixtures",
+      "resource": "live"
+    },
+    {
+      "operationId": "get_season_unique_team_stats",
+      "method": "GET",
+      "path": "/season-unique-team-stats",
+      "summary": "Get season unique team stats",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_season_lastx",
+      "method": "GET",
+      "path": "/season-lastx",
+      "summary": "Get recent matches in a season",
+      "resource": "season"
+    },
+    {
+      "operationId": "get_unique_tournament_seasons_winners",
+      "method": "GET",
+      "path": "/unique-tournament-seasons-winners",
+      "summary": "Get historical tournament winners",
+      "resource": "tournament"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Kagelogic Baseball example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "tournament",
+        "operation": "getBaseballLeagues",
+        "date": "2026-12-27"
+      },
+      "id": "baseball-example",
+      "name": "Kagelogic Baseball",
+      "type": "@kagelogic/n8n-nodes-baseball.kagelogicBaseball",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicBaseballApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Baseball API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Baseball",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

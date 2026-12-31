@@ -1,0 +1,21 @@
+{
+  "service": "youtube-transcripts",
+  "baseUrl": "https://api.kagelogic.com/v1/youtube-transcripts",
+  "operationCount": 2,
+  "operations": [
+    {
+      "operationId": "get-transcript-languages",
+      "method": "GET",
+      "path": "/transcript-languages",
+      "summary": "List available YouTube transcript languages",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-transcript",
+      "method": "GET",
+      "path": "/transcript",
+      "summary": "Fetch or translate YouTube transcript snippets",
+      "resource": "default"
+    }
+  ]
+}

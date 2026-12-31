@@ -1,0 +1,54 @@
+{
+  "name": "Kagelogic Volleyball example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "tournament",
+        "operation": "getVolleyballLeagues",
+        "date": "2026-12-27"
+      },
+      "id": "volleyball-example",
+      "name": "Kagelogic Volleyball",
+      "type": "@kagelogic/n8n-nodes-volleyball.kagelogicVolleyball",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicVolleyballApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Volleyball API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Volleyball",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

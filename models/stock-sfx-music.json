@@ -1,0 +1,130 @@
+{
+  "slug": "stock-sfx-music",
+  "operations": [
+    {
+      "operationId": "search_music",
+      "method": "GET",
+      "path": "/search-music",
+      "summary": "Search stock music",
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S",
+            "example": "cinematic"
+          },
+          "description": "Required search keyword or phrase. 1-64 characters, at least one non-whitespace character, no control characters; values are URL-encoded automatically. Use a concise topic such as `cinematic`, `lofi`, `explosion`, or `whoosh`."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "example": 0
+          },
+          "description": "Optional number of results to skip, integer 0-1,000,000; defaults to 0. Advance with the `next_offset` returned by the previous call."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 20
+          },
+          "description": "Optional page size, integer 1-50; defaults to 20."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "search_sfx",
+      "method": "GET",
+      "path": "/search-sfx",
+      "summary": "Search stock sound effects",
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S",
+            "example": "cinematic"
+          },
+          "description": "Required search keyword or phrase. 1-64 characters, at least one non-whitespace character, no control characters; values are URL-encoded automatically. Use a concise topic such as `cinematic`, `lofi`, `explosion`, or `whoosh`."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "example": 0
+          },
+          "description": "Optional number of results to skip, integer 0-1,000,000; defaults to 0. Advance with the `next_offset` returned by the previous call."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 20
+          },
+          "description": "Optional page size, integer 1-50; defaults to 20."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_audio_detail",
+      "method": "GET",
+      "path": "/get-audio-detail",
+      "summary": "Get stock audio detail and media",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[0-9]{1,10}$",
+            "example": "171871"
+          },
+          "description": "Required numeric item id, exactly the `items[].id` value returned by `search-music` or `search-sfx` (1-10 digits)."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S",
+            "example": "Deep Low Whoosh"
+          },
+          "description": "Required exact item name, exactly the `items[].name` value returned by the same search result as the id (1-200 characters). The detail lookup re-searches this name and requires the id to match."
+        }
+      ],
+      "body": null
+    }
+  ]
+}

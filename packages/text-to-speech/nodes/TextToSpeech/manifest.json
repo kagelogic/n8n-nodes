@@ -1,0 +1,35 @@
+{
+  "service": "text-to-speech",
+  "baseUrl": "https://api.kagelogic.com/v1/text-to-speech",
+  "operationCount": 4,
+  "operations": [
+    {
+      "operationId": "list_languages",
+      "method": "GET",
+      "path": "/languages",
+      "summary": "List speech languages",
+      "resource": "default"
+    },
+    {
+      "operationId": "list_voices",
+      "method": "GET",
+      "path": "/voices",
+      "summary": "List voices for a language",
+      "resource": "default"
+    },
+    {
+      "operationId": "generate_speech",
+      "method": "POST",
+      "path": "/generate",
+      "summary": "Generate an MP3 voiceover",
+      "resource": "default"
+    },
+    {
+      "operationId": "download_audio",
+      "method": "GET",
+      "path": "/audio",
+      "summary": "Redirect a masked audio link",
+      "resource": "default"
+    }
+  ]
+}

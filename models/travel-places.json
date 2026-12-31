@@ -1,0 +1,437 @@
+{
+  "slug": "travel-places",
+  "operations": [
+    {
+      "operationId": "typeahead",
+      "method": "GET",
+      "path": "/typeahead",
+      "summary": "Autocomplete places and locations",
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120,
+            "pattern": "\\S",
+            "example": "bandung"
+          },
+          "description": "Required search text 2-120 characters containing at least one non-whitespace character; matches locations, hotels, restaurants, and attractions (for example `bandung`)."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "search_listings",
+      "method": "GET",
+      "path": "/search_listings",
+      "summary": "Search places in a location",
+      "parameters": [
+        {
+          "name": "geoId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "example": 297704
+          },
+          "description": "Required positive geographic id (1-2147483647) from a `typeahead` suggestion where content_type is `geo` (`suggestions[].geo_id`). Use this geo id (not content_id) to search listings inside that location."
+        },
+        {
+          "name": "contentType",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hotel",
+              "restaurant",
+              "attraction"
+            ],
+            "example": "hotel"
+          },
+          "description": "Required place type: `hotel`, `restaurant`, or `attraction`. Must match the place whose id is passed; determines which detail/amenities/gallery behavior applies."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._~-]{1,4096}$"
+          },
+          "description": "Optional opaque next-page token from the previous response's `next_token` (search_listings or get_poi_reviews). Omit for the first page; pass the exact token to fetch the next page."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_details",
+      "method": "GET",
+      "path": "/get_details",
+      "summary": "Get place details",
+      "parameters": [
+        {
+          "name": "contentId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "example": "21261955"
+          },
+          "description": "Required place content id (1-64 letters/digits/underscore/hyphen). Obtain from `typeahead` suggestions[].content_id or `search_listings` listings[].id; pass unchanged to get_details/get_poi_reviews/get_poi_amenities/get_poi_full_about/get_media_gallery."
+        },
+        {
+          "name": "contentType",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hotel",
+              "restaurant",
+              "attraction"
+            ],
+            "example": "hotel"
+          },
+          "description": "Required place type: `hotel`, `restaurant`, or `attraction`. Must match the place whose id is passed; determines which detail/amenities/gallery behavior applies."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_media_gallery",
+      "method": "GET",
+      "path": "/get_media_gallery",
+      "summary": "Get place media gallery",
+      "parameters": [
+        {
+          "name": "locationIdStr",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{1,64}$",
+            "example": "21261955"
+          },
+          "description": "Required place/location id string (1-64 letters/digits/hyphen) from `typeahead` content_id, `search_listings` listings[].id, or `get_details` id. Use the same place id whose gallery you want."
+        },
+        {
+          "name": "galleryConfig",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "mvqa",
+              "rr",
+              "ar"
+            ]
+          },
+          "description": "Required gallery configuration matching the place type: `mvqa` for hotel, `rr` for restaurant, `ar` for attraction. Using the wrong value can return empty or invalid media."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Optional pagination offset integer 0-10000; defaults to 0 for the first page. Pass the previous response's `next_offset` (when not null) to fetch the next page."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_poi_reviews",
+      "method": "GET",
+      "path": "/get_poi_reviews",
+      "summary": "Get place reviews",
+      "parameters": [
+        {
+          "name": "detailId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "example": "21261955"
+          },
+          "description": "Required place content id (1-64 letters/digits/underscore/hyphen). Obtain from `typeahead` suggestions[].content_id or `search_listings` listings[].id; pass unchanged to get_details/get_poi_reviews/get_poi_amenities/get_poi_full_about/get_media_gallery."
+        },
+        {
+          "name": "contentType",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hotel",
+              "restaurant",
+              "attraction"
+            ],
+            "example": "hotel"
+          },
+          "description": "Required place type: `hotel`, `restaurant`, or `attraction`. Must match the place whose id is passed; determines which detail/amenities/gallery behavior applies."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._~-]{1,4096}$"
+          },
+          "description": "Optional opaque next-page token from the previous response's `next_token` (search_listings or get_poi_reviews). Omit for the first page; pass the exact token to fetch the next page."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_poi_amenities",
+      "method": "GET",
+      "path": "/get_poi_amenities",
+      "summary": "Get place amenities",
+      "parameters": [
+        {
+          "name": "contentId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "example": "21261955"
+          },
+          "description": "Required place content id (1-64 letters/digits/underscore/hyphen). Obtain from `typeahead` suggestions[].content_id or `search_listings` listings[].id; pass unchanged to get_details/get_poi_reviews/get_poi_amenities/get_poi_full_about/get_media_gallery."
+        },
+        {
+          "name": "contentType",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hotel",
+              "restaurant",
+              "attraction"
+            ],
+            "example": "hotel"
+          },
+          "description": "Required place type: `hotel`, `restaurant`, or `attraction`. Must match the place whose id is passed; determines which detail/amenities/gallery behavior applies."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_poi_full_about",
+      "method": "GET",
+      "path": "/get_poi_full_about",
+      "summary": "Get place full about",
+      "parameters": [
+        {
+          "name": "contentId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "example": "21261955"
+          },
+          "description": "Required place content id (1-64 letters/digits/underscore/hyphen). Obtain from `typeahead` suggestions[].content_id or `search_listings` listings[].id; pass unchanged to get_details/get_poi_reviews/get_poi_amenities/get_poi_full_about/get_media_gallery."
+        },
+        {
+          "name": "contentType",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hotel",
+              "restaurant",
+              "attraction"
+            ],
+            "example": "hotel"
+          },
+          "description": "Required place type: `hotel`, `restaurant`, or `attraction`. Must match the place whose id is passed; determines which detail/amenities/gallery behavior applies."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "Optional 3-uppercase-letter ISO 4217 currency code; defaults to `USD`. Affects currency-dependent `price` values in responses; invalid codes are rejected with 422."
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2}_[A-Z]{2}$",
+            "default": "en_US",
+            "example": "en_US"
+          },
+          "description": "Optional locale in `xx_YY` format (lowercase language, underscore, uppercase region); defaults to `en_US`. Controls localized names, descriptions, about text, and reviews."
+        }
+      ],
+      "body": null
+    }
+  ]
+}

@@ -87,7 +87,7 @@ for (const slug of readdirSync(packagesDir)) {
     continue;
   }
   const credentialText = readFileSync(credentialFiles[0], 'utf8');
-  const credentialName = /name = '([^']+)'/.exec(credentialText)?.[1];
+  const credentialName = /name = (['"])([^'"]+)(['"])/.exec(credentialText)?.[2];
   if (credentialName === undefined) {
     fail(credentialFiles[0], 'credential name is missing');
     continue;
@@ -99,7 +99,10 @@ for (const slug of readdirSync(packagesDir)) {
     fail(credentialFiles[0], `duplicate credential name across packages: ${credentialName}`);
   }
   credentialNames.add(credentialName);
-  if (!sourceText.includes(`name: '${credentialName}'`)) {
+  if (
+    !sourceText.includes(`name: '${credentialName}'`) &&
+    !sourceText.includes(`name: "${credentialName}"`)
+  ) {
     fail(packageDir, `node must reference its package-owned credential ${credentialName}`);
   }
   if (!credentialText.includes('password: true')) {

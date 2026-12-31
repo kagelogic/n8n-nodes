@@ -1,0 +1,103 @@
+{
+  "slug": "youtube-transcripts",
+  "operations": [
+    {
+      "operationId": "get-transcript-languages",
+      "method": "GET",
+      "path": "/transcript-languages",
+      "summary": "List available YouTube transcript languages",
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "example": "dQw4w9WgXcQ"
+          },
+          "description": "Required YouTube video id (1-32 letters, digits, underscores, or hyphens). Extract the id from a YouTube URL such as `youtube.com/watch?v=dQw4w9WgXcQ` and pass only `dQw4w9WgXcQ`; never pass a URL to the service."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get-transcript",
+      "method": "GET",
+      "path": "/transcript",
+      "summary": "Fetch or translate YouTube transcript snippets",
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "example": "dQw4w9WgXcQ"
+          },
+          "description": "Required YouTube video id (1-32 letters, digits, underscores, or hyphens). Extract the id from a YouTube URL such as `youtube.com/watch?v=dQw4w9WgXcQ` and pass only `dQw4w9WgXcQ`; never pass a URL to the service."
+        },
+        {
+          "name": "languages",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?:\\s*,\\s*[A-Za-z0-9_-]+)*$",
+            "default": "en",
+            "example": "en,id,de"
+          },
+          "description": "Comma-separated language priority list, for example `en,id,de`; lowercase or provider language codes are accepted. The service tries each code in order and prefers manually created transcripts before generated ones for `any`. Defaults to `en` when omitted."
+        },
+        {
+          "name": "transcriptType",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "any",
+              "manual",
+              "generated"
+            ],
+            "default": "any",
+            "example": "any"
+          },
+          "description": "Transcript type filter: `any` prefers manually created transcripts then generated ones, `manual` only manual captions, `generated` only auto-generated captions. Defaults to `any`."
+        },
+        {
+          "name": "preserveFormatting",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": false,
+            "example": false
+          },
+          "description": "When true, keep supported HTML formatting tags such as bold/italic in snippet text; when false (default), strip all markup. REST query values are `true` or `false`; MCP may send a boolean."
+        },
+        {
+          "name": "translateTo",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "example": "id"
+          },
+          "description": "Optional target language code for automatic translation of a translatable transcript, for example `id` or `de`. Omit to return the original transcript. The target must be present in that transcript's translationLanguages."
+        }
+      ],
+      "body": null
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "service": "stock-market",
+  "baseUrl": "https://api.kagelogic.com/v1/stock-market",
+  "operationCount": 7,
+  "operations": [
+    {
+      "operationId": "search-stocks",
+      "method": "GET",
+      "path": "/search",
+      "summary": "Search stocks by name or ticker",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-quotes",
+      "method": "GET",
+      "path": "/quotes",
+      "summary": "Read compact quotes for up to ten symbols",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-price-chart",
+      "method": "GET",
+      "path": "/chart/{symbol}",
+      "summary": "Read historical price candles",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-company-summary",
+      "method": "GET",
+      "path": "/summary/{symbol}",
+      "summary": "Read the company profile",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-analyst-view",
+      "method": "GET",
+      "path": "/analysis/{symbol}",
+      "summary": "Read analyst targets, ratings, and developments",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-financials",
+      "method": "GET",
+      "path": "/financials/{symbol}",
+      "summary": "Read earnings, insider holders, and filings",
+      "resource": "default"
+    },
+    {
+      "operationId": "get-stock-news",
+      "method": "GET",
+      "path": "/news/{symbol}",
+      "summary": "Read recent stock news",
+      "resource": "default"
+    }
+  ]
+}

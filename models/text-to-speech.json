@@ -1,0 +1,80 @@
+{
+  "slug": "text-to-speech",
+  "operations": [
+    {
+      "operationId": "list_languages",
+      "method": "GET",
+      "path": "/languages",
+      "summary": "List speech languages",
+      "parameters": [],
+      "body": null
+    },
+    {
+      "operationId": "list_voices",
+      "method": "GET",
+      "path": "/voices",
+      "summary": "List voices for a language",
+      "parameters": [
+        {
+          "name": "language_code",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}$",
+            "example": "en-US"
+          },
+          "description": "Required BCP-47-like language code from `list_languages`, formatted `xx-YY` or `xxx-YY` with a 2-3 letter lowercase language and a 2-letter uppercase region, for example `en-US`, `id-ID`, or `fil-PH`."
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "example": "female"
+          },
+          "description": "Optional voice gender filter: exactly `male` or `female`. Omit to list both."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "generate_speech",
+      "method": "POST",
+      "path": "/generate",
+      "summary": "Generate an MP3 voiceover",
+      "parameters": [],
+      "body": {
+        "required": [
+          "voice_id",
+          "text"
+        ],
+        "properties": {
+          "voice_id": {
+            "type": "string",
+            "pattern": "^v1_[0-9a-f]{12}$",
+            "example": "v1_ab12cd34ef56"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Hello from the text to speech service."
+          }
+        }
+      }
+    },
+    {
+      "operationId": "download_audio",
+      "method": "GET",
+      "path": "/audio",
+      "summary": "Redirect a masked audio link",
+      "parameters": [],
+      "body": null
+    }
+  ]
+}

@@ -1,0 +1,1235 @@
+{
+  "slug": "football",
+  "operations": [
+    {
+      "operationId": "get_live_events",
+      "method": "GET",
+      "path": "/live-events",
+      "summary": "Get live football events",
+      "parameters": [],
+      "body": null
+    },
+    {
+      "operationId": "get_events",
+      "method": "GET",
+      "path": "/events",
+      "summary": "Get football events for a date",
+      "parameters": [
+        {
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-12-24"
+          },
+          "description": "Calendar date in YYYY-MM-DD (UTC)."
+        },
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        },
+        {
+          "name": "teamName",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S",
+            "example": "Arsenal"
+          },
+          "description": "Optional case-insensitive team name substring filter (1-80 characters)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_config_tree",
+      "method": "GET",
+      "path": "/config-tree",
+      "summary": "Get football competition categories",
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S",
+            "example": "England"
+          },
+          "description": "Optional category/country/tournament search text."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_info",
+      "method": "GET",
+      "path": "/match-info",
+      "summary": "Get match context and venue",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_stats",
+      "method": "GET",
+      "path": "/match-stats",
+      "summary": "Get match overview and history links",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_form",
+      "method": "GET",
+      "path": "/match-form",
+      "summary": "Get match team form",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_table_slice",
+      "method": "GET",
+      "path": "/match-table-slice",
+      "summary": "Get match standings context",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_markets",
+      "method": "GET",
+      "path": "/match-markets",
+      "summary": "Get match betting markets",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_timeline",
+      "method": "GET",
+      "path": "/match-timeline",
+      "summary": "Get full match timeline",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_timeline_delta",
+      "method": "GET",
+      "path": "/match-timeline-delta",
+      "summary": "Get match timeline delta",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_situations",
+      "method": "GET",
+      "path": "/match-situations",
+      "summary": "Get match situation points",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_details",
+      "method": "GET",
+      "path": "/match-details",
+      "summary": "Get match team stat totals",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_details_extended",
+      "method": "GET",
+      "path": "/match-details-extended",
+      "summary": "Get match stat totals and period splits",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_detailed_stats",
+      "method": "GET",
+      "path": "/match-detailed-stats",
+      "summary": "Get per-player match statistics",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_squads",
+      "method": "GET",
+      "path": "/match-squads",
+      "summary": "Get match lineups and substitutions",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_match_head2head",
+      "method": "GET",
+      "path": "/match-head2head",
+      "summary": "Get match head-to-head context",
+      "parameters": [
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_team_lastx",
+      "method": "GET",
+      "path": "/team-lastx",
+      "summary": "Get a team's recent matches",
+      "parameters": [
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "example": 20
+          },
+          "description": "Number of recent matches to return (1-100)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_team_lastx_extended",
+      "method": "GET",
+      "path": "/team-lastx-extended",
+      "summary": "Get a team's extended recent matches",
+      "parameters": [
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_team_versus_recent",
+      "method": "GET",
+      "path": "/team-versus-recent",
+      "summary": "Get recent meetings between two teams",
+      "parameters": [
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        },
+        {
+          "name": "opponentUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 35
+          },
+          "description": "Unique team id of the opponent from team.teamUid (for example from get_season_teams)."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "example": 5
+          },
+          "description": "Number of recent meetings to return (1-20)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_team_nextx",
+      "method": "GET",
+      "path": "/team-nextx",
+      "summary": "Get a team's upcoming matches",
+      "parameters": [
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 1,
+            "example": 2
+          },
+          "description": "Number of upcoming matches (1-50)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_team_streaks",
+      "method": "GET",
+      "path": "/team-streaks",
+      "summary": "Get a team's streaks and form",
+      "parameters": [
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_team_usual_lineup",
+      "method": "GET",
+      "path": "/team-usual-lineup",
+      "summary": "Get a team's usual lineup",
+      "parameters": [
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        },
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_h2h_versus",
+      "method": "GET",
+      "path": "/h2h-versus",
+      "summary": "Get head-to-head history between two teams",
+      "parameters": [
+        {
+          "name": "teamUid1",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        },
+        {
+          "name": "teamUid2",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 35
+          },
+          "description": "Unique team id of the opponent from team.teamUid (for example from get_season_teams)."
+        },
+        {
+          "name": "matchId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 72221496
+          },
+          "description": "Match id from get_events, get_live_events, or get_season_fixtures (field matchId)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_tables",
+      "method": "GET",
+      "path": "/season-tables",
+      "summary": "Get competition standings tables",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_form_table",
+      "method": "GET",
+      "path": "/season-form-table",
+      "summary": "Get competition form table",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_top_cards",
+      "method": "GET",
+      "path": "/season-top-cards",
+      "summary": "Get season card leaders",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_top_goals",
+      "method": "GET",
+      "path": "/season-top-goals",
+      "summary": "Get season top goalscorers",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_top_assists",
+      "method": "GET",
+      "path": "/season-top-assists",
+      "summary": "Get season top assist providers",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_team_scoring_conceding",
+      "method": "GET",
+      "path": "/season-team-scoring-conceding",
+      "summary": "Get team scoring and conceding profile",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 100,
+            "default": -1,
+            "example": -1
+          },
+          "description": "Match limit: -1 for all matches (default), or 1-100."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_injuries",
+      "method": "GET",
+      "path": "/season-injuries",
+      "summary": "Get season injuries and suspensions",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_team_position_history",
+      "method": "GET",
+      "path": "/season-team-position-history",
+      "summary": "Get weekly league position history",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "teamUids",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^[1-9]\\d*(?:\\/[1-9]\\d*){0,19}$",
+            "example": "35/42"
+          },
+          "description": "Slash-separated 1-20 unique team ids, e.g. 35/42. Get each teamUid from get_season_teams[].teamUid."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_venue_stats",
+      "method": "GET",
+      "path": "/season-venue-stats",
+      "summary": "Get venue statistics for a season",
+      "parameters": [
+        {
+          "name": "venueId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 624
+          },
+          "description": "Venue/stadium id from get_season_venues venues[].venueId or get_match_info venue.venueId."
+        },
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_team_fixtures",
+      "method": "GET",
+      "path": "/season-team-fixtures",
+      "summary": "Get a team's season fixtures",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "teamUid",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 42
+          },
+          "description": "Unique team id from team.teamUid returned by get_events, get_season_teams, or get_team_lastx."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_referee_season_stats",
+      "method": "GET",
+      "path": "/referee-season-stats",
+      "summary": "Get referee season statistics",
+      "parameters": [
+        {
+          "name": "refereeId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 138289
+          },
+          "description": "Referee id from get_match_info referee.refereeId; use a referee active in the requested season."
+        },
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_over_under",
+      "method": "GET",
+      "path": "/season-over-under",
+      "summary": "Get season over/under goal statistics",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_unique_tournament_info",
+      "method": "GET",
+      "path": "/unique-tournament-info",
+      "summary": "Get tournament metadata",
+      "parameters": [
+        {
+          "name": "uniqueTournamentId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 17
+          },
+          "description": "Unique tournament id from get_config_tree categories[].uniqueTournaments[].uniqueTournamentId or tournament.uniqueTournamentId."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_teams",
+      "method": "GET",
+      "path": "/season-teams",
+      "summary": "Get teams and structure for a season",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_next_matches",
+      "method": "GET",
+      "path": "/season-next-matches",
+      "summary": "Get upcoming season matches",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "sportDay",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "default": 1,
+            "example": 1
+          },
+          "description": "Upcoming day window (1-31, default 1)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_unique_tournament_seasons",
+      "method": "GET",
+      "path": "/unique-tournament-seasons",
+      "summary": "Get seasons for a tournament",
+      "parameters": [
+        {
+          "name": "uniqueTournamentId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 17
+          },
+          "description": "Unique tournament id from get_config_tree categories[].uniqueTournaments[].uniqueTournamentId or tournament.uniqueTournamentId."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_venues",
+      "method": "GET",
+      "path": "/season-venues",
+      "summary": "Get season venues",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_fixtures",
+      "method": "GET",
+      "path": "/season-fixtures",
+      "summary": "Get all season fixtures",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_league_summary",
+      "method": "GET",
+      "path": "/season-league-summary",
+      "summary": "Get league summary metrics",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_goals",
+      "method": "GET",
+      "path": "/season-goals",
+      "summary": "Get season goal timing statistics",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_cup_brackets",
+      "method": "GET",
+      "path": "/cup-brackets",
+      "summary": "Get cup bracket",
+      "parameters": [
+        {
+          "name": "cupId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 93303
+          },
+          "description": "Cup bracket id from get_season_teams cups[].cupId or get_season_fixtures cups[].cupId."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_livescore_season_fixtures",
+      "method": "GET",
+      "path": "/livescore-season-fixtures",
+      "summary": "Get live-score season fixtures",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_unique_team_stats",
+      "method": "GET",
+      "path": "/season-unique-team-stats",
+      "summary": "Get season unique team stats",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_season_lastx",
+      "method": "GET",
+      "path": "/season-lastx",
+      "summary": "Get recent matches in a season",
+      "parameters": [
+        {
+          "name": "seasonId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 140756
+          },
+          "description": "Season id from get_config_tree, get_unique_tournament_seasons, or season.seasonId in season responses."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "example": 5
+          },
+          "description": "Number of recent matches (1-100)."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_unique_tournament_seasons_winners",
+      "method": "GET",
+      "path": "/unique-tournament-seasons-winners",
+      "summary": "Get historical tournament winners",
+      "parameters": [
+        {
+          "name": "uniqueTournamentId",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "example": 17
+          },
+          "description": "Unique tournament id from get_config_tree categories[].uniqueTournaments[].uniqueTournamentId or tournament.uniqueTournamentId."
+        }
+      ],
+      "body": null
+    }
+  ]
+}
