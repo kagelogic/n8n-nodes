@@ -217,6 +217,10 @@ function operationOption(service, operation, grouped) {
 
 function buildPackage(service) {
   const slug = service.slug;
+  if (service.generate === false) {
+    console.log(`skip ${slug} (hand-written package)`);
+    return;
+  }
   const modelPath = join(root, "models", `${slug}.json`);
   const model = JSON.parse(readFileSync(modelPath, "utf8"));
   const packageDir = join(root, "packages", slug);
