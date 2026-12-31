@@ -1,0 +1,72 @@
+{
+  "slug": "ongkir",
+  "operations": [
+    {
+      "operationId": "get-areas",
+      "method": "GET",
+      "path": "/areas",
+      "summary": "Search Indonesian shipping areas",
+      "parameters": [
+        {
+          "name": "input",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S",
+            "example": "antapani"
+          },
+          "description": "Search keyword for an Indonesian area, such as a city, district, subdistrict, or postal code. Required string, 1-100 characters, must contain at least one non-whitespace character; leading and trailing whitespace is trimmed. Use the returned areas[].id with get-rates."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get-rates",
+      "method": "GET",
+      "path": "/rates",
+      "summary": "Get Indonesian courier shipping rates",
+      "parameters": [
+        {
+          "name": "origin_area_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S",
+            "example": "IDNP9IDNC22IDND2064IDZ40394"
+          },
+          "description": "Required origin area id (1-64 characters, must contain a non-whitespace character) obtained from `areas[].id` in a `get-areas` response. Identifies the Indonesian pickup area used for the quote."
+        },
+        {
+          "name": "destination_area_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S",
+            "example": "IDNP9IDNC22IDND2013IDZ40291"
+          },
+          "description": "Required destination area id (1-64 characters, must contain a non-whitespace character) obtained from `areas[].id` in a `get-areas` response. Identifies the Indonesian delivery area used for the quote."
+        },
+        {
+          "name": "items",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "example": "[{\"weight\":\"1000\",\"height\":\"1\",\"length\":\"1\",\"width\":\"1\"}]"
+          },
+          "description": "Optional package items to quote (array of 1-100 items). For REST GET send a URL-encoded JSON array string; for MCP send a JSON array. Omit to quote one default item (weight 1000 grams, height 1 cm, length 1 cm, width 1 cm). Each item may omit fields, which fall back to weight 1000, height 1, length 1, width 1; values are non-negative decimal strings or numbers in grams/cm."
+        }
+      ],
+      "body": null
+    }
+  ]
+}
