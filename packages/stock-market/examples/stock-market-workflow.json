@@ -1,0 +1,53 @@
+{
+  "name": "Kagelogic Stock Market example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "searchStocks",
+        "q": "NVDA"
+      },
+      "id": "stock-market-example",
+      "name": "Kagelogic Stock Market",
+      "type": "@kagelogic/n8n-nodes-stock-market.kagelogicStockMarket",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicStockMarketApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Stock Market API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Stock Market",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Kagelogic YouTube Transcripts example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getTranscriptLanguages",
+        "videoId": "dQw4w9WgXcQ"
+      },
+      "id": "youtube-transcripts-example",
+      "name": "Kagelogic YouTube Transcripts",
+      "type": "@kagelogic/n8n-nodes-youtube-transcripts.kagelogicYoutubeTranscripts",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicYoutubeTranscriptsApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic YouTube Transcripts API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic YouTube Transcripts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

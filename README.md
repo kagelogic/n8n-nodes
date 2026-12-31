@@ -8,10 +8,25 @@ Each package wraps one Kagelogic service and calls only the public Gateway REST 
 
 | Package | Service | Operations |
 | --- | --- | --- |
-| [`@kagelogic/n8n-nodes-app-reviews`](packages/app-reviews) | App Reviews | Apple App Store reviews, Google Play reviews |
-| [`@kagelogic/n8n-nodes-ongkir`](packages/ongkir) | Ongkir | Indonesian shipping areas, courier rates |
+| [`@kagelogic/n8n-nodes-app-reviews`](packages/app-reviews) | App Reviews | 2 |
+| [`@kagelogic/n8n-nodes-ongkir`](packages/ongkir) | Ongkir | 2 |
+| [`@kagelogic/n8n-nodes-youtube-transcripts`](packages/youtube-transcripts) | YouTube Transcripts | 2 |
+| [`@kagelogic/n8n-nodes-stock-photos-videos`](packages/stock-photos-videos) | Stock Photos & Videos | 3 |
+| [`@kagelogic/n8n-nodes-stock-sfx-music`](packages/stock-sfx-music) | Stock SFX & Music | 3 |
+| [`@kagelogic/n8n-nodes-text-to-speech`](packages/text-to-speech) | Text to Speech | 4 |
+| [`@kagelogic/n8n-nodes-stock-svg`](packages/stock-svg) | Stock SVG | 5 |
+| [`@kagelogic/n8n-nodes-airbnb`](packages/airbnb) | Airbnb Stays | 6 |
+| [`@kagelogic/n8n-nodes-stock-market`](packages/stock-market) | Stock Market | 7 |
+| [`@kagelogic/n8n-nodes-travel-places`](packages/travel-places) | Travel Places | 7 |
+| [`@kagelogic/n8n-nodes-tennis`](packages/tennis) | Tennis | 36 |
+| [`@kagelogic/n8n-nodes-baseball`](packages/baseball) | Baseball | 38 |
+| [`@kagelogic/n8n-nodes-handball`](packages/handball) | Handball | 38 |
+| [`@kagelogic/n8n-nodes-ice-hockey`](packages/ice-hockey) | Ice Hockey | 38 |
+| [`@kagelogic/n8n-nodes-volleyball`](packages/volleyball) | Volleyball | 38 |
+| [`@kagelogic/n8n-nodes-basketball`](packages/basketball) | Basketball | 39 |
+| [`@kagelogic/n8n-nodes-football`](packages/football) | Football | 48 |
 
-More services are added one at a time after the previous package passes local install, endpoint proof, community-node publication, npm reinstall, and endpoint re-check.
+All 17 Kagelogic services and all 316 product endpoints are represented. Large sport nodes group operations by resource.
 
 ## Authentication
 

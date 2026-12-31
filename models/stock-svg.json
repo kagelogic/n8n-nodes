@@ -1,0 +1,184 @@
+{
+  "slug": "stock-svg",
+  "operations": [
+    {
+      "operationId": "search_icons",
+      "method": "GET",
+      "path": "/search-icons",
+      "summary": "Search SVG icons",
+      "parameters": [
+        {
+          "name": "term",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S",
+            "example": "hotel"
+          },
+          "description": "Required search keyword or phrase. Must be 1-64 characters, contain at least one non-whitespace character, and contain no control characters; values are URL-encoded automatically. Use a concise topic such as `hotel`, `shopping-cart`, or `arrow left`."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "example": 0
+          },
+          "description": "Optional number of results to skip before returning this page, integer 0-1,000,000; defaults to 0. Advance with the `next_offset` returned by the previous call; no cursor/token is needed."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 50
+          },
+          "description": "Optional page size for icon results, integer 1-50; defaults to 50. The provider hard-caps any larger value at 50."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "list_collections",
+      "method": "GET",
+      "path": "/list-collections",
+      "summary": "List SVG icon collections",
+      "parameters": [
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "example": 0
+          },
+          "description": "Optional number of results to skip before returning this page, integer 0-1,000,000; defaults to 0. Advance with the `next_offset` returned by the previous call; no cursor/token is needed."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_collection",
+      "method": "GET",
+      "path": "/get-collection",
+      "summary": "List icons in a collection",
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+            "example": "travel-services-line-icons"
+          },
+          "description": "Required collection slug, exactly the `collections[].slug` value returned by `list-collections`. Must be 1-64 lowercase letters/digits with optional hyphens and start with a letter or digit."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "example": 0
+          },
+          "description": "Optional number of results to skip before returning this page, integer 0-1,000,000; defaults to 0. Advance with the `next_offset` returned by the previous call; no cursor/token is needed."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "example": 50
+          },
+          "description": "Optional page size for collection icon results, integer 1-100; defaults to 50."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_icon",
+      "method": "GET",
+      "path": "/get-icon",
+      "summary": "Get SVG icon metadata",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[0-9]{1,10}$",
+            "example": "544792"
+          },
+          "description": "Required numeric icon id, exactly the `icons[].id` value returned by `search-icons` or `get-collection` (1-10 digits)."
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+            "example": "hotel"
+          },
+          "description": "Required exact icon slug, exactly the `icons[].slug` value returned by `search-icons` or `get-collection` for the same `id` (1-64 lowercase letters/digits with optional hyphens). A mismatched slug returns 404."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "get_svg",
+      "method": "GET",
+      "path": "/get-svg",
+      "summary": "Get sanitized SVG markup",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[0-9]{1,10}$",
+            "example": "544792"
+          },
+          "description": "Required numeric icon id, exactly the `icons[].id` value returned by `search-icons` or `get-collection` (1-10 digits)."
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+            "example": "hotel"
+          },
+          "description": "Required exact icon slug, exactly the `icons[].slug` value returned by `search-icons` or `get-collection` for the same `id` (1-64 lowercase letters/digits with optional hyphens). A mismatched slug returns 404."
+        }
+      ],
+      "body": null
+    }
+  ]
+}

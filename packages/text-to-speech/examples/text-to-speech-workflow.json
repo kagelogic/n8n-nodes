@@ -1,0 +1,52 @@
+{
+  "name": "Kagelogic Text to Speech example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "listLanguages"
+      },
+      "id": "text-to-speech-example",
+      "name": "Kagelogic Text to Speech",
+      "type": "@kagelogic/n8n-nodes-text-to-speech.kagelogicTextToSpeech",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicTextToSpeechApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Text to Speech API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Text to Speech",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

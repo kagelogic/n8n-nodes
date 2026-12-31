@@ -1,0 +1,53 @@
+{
+  "name": "Kagelogic Football example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "live",
+        "operation": "getLiveEvents"
+      },
+      "id": "football-example",
+      "name": "Kagelogic Football",
+      "type": "@kagelogic/n8n-nodes-football.kagelogicFootball",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicFootballApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Football API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Football",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

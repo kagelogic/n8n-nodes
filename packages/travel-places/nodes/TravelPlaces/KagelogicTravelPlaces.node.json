@@ -1,0 +1,20 @@
+{
+  "node": "@kagelogic/n8n-nodes-travel-places.kagelogicTravelPlaces",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Miscellaneous"
+  ],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://api.kagelogic.com/api-docs/travel-places/"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://api.kagelogic.com/api-docs/travel-places/"
+      }
+    ]
+  }
+}

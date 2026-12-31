@@ -1,0 +1,53 @@
+{
+  "name": "Kagelogic Stock SVG example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "searchIcons",
+        "term": "hotel"
+      },
+      "id": "stock-svg-example",
+      "name": "Kagelogic Stock SVG",
+      "type": "@kagelogic/n8n-nodes-stock-svg.kagelogicStockSvg",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicStockSvgApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Stock SVG API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Stock SVG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

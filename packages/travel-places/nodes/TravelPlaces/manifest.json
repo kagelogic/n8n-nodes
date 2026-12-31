@@ -1,0 +1,56 @@
+{
+  "service": "travel-places",
+  "baseUrl": "https://api.kagelogic.com/v1/travel-places",
+  "operationCount": 7,
+  "operations": [
+    {
+      "operationId": "typeahead",
+      "method": "GET",
+      "path": "/typeahead",
+      "summary": "Autocomplete places and locations",
+      "resource": "default"
+    },
+    {
+      "operationId": "search_listings",
+      "method": "GET",
+      "path": "/search_listings",
+      "summary": "Search places in a location",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_details",
+      "method": "GET",
+      "path": "/get_details",
+      "summary": "Get place details",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_media_gallery",
+      "method": "GET",
+      "path": "/get_media_gallery",
+      "summary": "Get place media gallery",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_poi_reviews",
+      "method": "GET",
+      "path": "/get_poi_reviews",
+      "summary": "Get place reviews",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_poi_amenities",
+      "method": "GET",
+      "path": "/get_poi_amenities",
+      "summary": "Get place amenities",
+      "resource": "default"
+    },
+    {
+      "operationId": "get_poi_full_about",
+      "method": "GET",
+      "path": "/get_poi_full_about",
+      "summary": "Get place full about",
+      "resource": "default"
+    }
+  ]
+}

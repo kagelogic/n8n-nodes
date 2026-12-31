@@ -1,0 +1,927 @@
+{
+  "slug": "airbnb",
+  "operations": [
+    {
+      "operationId": "search-stays",
+      "method": "GET",
+      "path": "/stays",
+      "summary": "Search vacation-rental stays",
+      "parameters": [
+        {
+          "name": "location",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S",
+            "example": "Paris, France"
+          },
+          "description": "Destination free text such as `Paris, France` or `Bali, Indonesia`; 1-100 characters, trimmed, must contain a non-space character."
+        },
+        {
+          "name": "placeId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "\\S",
+            "example": "ChIJATr1n-p-example"
+          },
+          "description": "Optional provider place id for an exact area, when you already know it; overrides `location`. Omit when you only have a name."
+        },
+        {
+          "name": "checkin",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-10"
+          },
+          "description": "Check-in date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "checkout",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-12"
+          },
+          "description": "Check-out date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "adults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 1,
+            "example": 1
+          },
+          "description": "Adult count as an integer from 1 to 16."
+        },
+        {
+          "name": "children",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Child count as an integer from 0 to 16."
+        },
+        {
+          "name": "infants",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Infant count as an integer from 0 to 16."
+        },
+        {
+          "name": "pets",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Pet count as an integer from 0 to 16."
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "example": "eyJzZWN0aW9uX29mZnKgfQ=="
+          },
+          "description": "Optional opaque pagination cursor copied from a previous response `pagination.cursors[]`; never construct one manually."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "AED",
+              "ARS",
+              "AUD",
+              "AWG",
+              "BAM",
+              "BBD",
+              "BGN",
+              "BHD",
+              "BND",
+              "BRL",
+              "BTN",
+              "BZD",
+              "CAD",
+              "CHF",
+              "CLP",
+              "CNY",
+              "COP",
+              "CRC",
+              "CZK",
+              "DKK",
+              "EGP",
+              "EUR",
+              "FJD",
+              "GBP",
+              "GHS",
+              "GTQ",
+              "GYD",
+              "HKD",
+              "HNL",
+              "HRK",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "JMD",
+              "JOD",
+              "JPY",
+              "KES",
+              "KRW",
+              "KZT",
+              "LAK",
+              "LKR",
+              "MAD",
+              "MOP",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "OMR",
+              "PEN",
+              "PGK",
+              "PHP",
+              "PLN",
+              "QAR",
+              "RON",
+              "RUB",
+              "SAR",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TTD",
+              "TWD",
+              "UAH",
+              "UGX",
+              "USD",
+              "UYU",
+              "VND",
+              "ZAR"
+            ],
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "ISO 4217 currency code for displayed prices; defaults to `USD`. Only the provider-supported codes are accepted (422 otherwise). Supported: AED, ARS, AUD, AWG, BAM, BBD, BGN, BHD, BND, BRL, BTN, BZD, CAD, CHF, CLP, CNY, COP, CRC, CZK, DKK, EGP, EUR, FJD, GBP, GHS, GTQ, GYD, HKD, HNL, HRK, HUF, IDR, ILS, INR, JMD, JOD, JPY, KES, KRW, KZT, LAK, LKR, MAD, MOP, MXN, MYR, NOK, NZD, OMR, PEN, PGK, PHP, PLN, QAR, RON, RUB, SAR, SEK, SGD, THB, TRY, TTD, TWD, UAH, UGX, USD, UYU, VND, ZAR."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "listing-details",
+      "method": "GET",
+      "path": "/listings/{id}",
+      "summary": "Read vacation-rental listing details",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{6,20}$",
+            "example": "1656449891259424709"
+          },
+          "description": "Numeric listing id (6-20 digits) from a `search-stays` result `id`."
+        },
+        {
+          "name": "checkin",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-10"
+          },
+          "description": "Check-in date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "checkout",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-12"
+          },
+          "description": "Check-out date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "adults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 1,
+            "example": 1
+          },
+          "description": "Adult count as an integer from 1 to 16."
+        },
+        {
+          "name": "children",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Child count as an integer from 0 to 16."
+        },
+        {
+          "name": "infants",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Infant count as an integer from 0 to 16."
+        },
+        {
+          "name": "pets",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Pet count as an integer from 0 to 16."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "AED",
+              "ARS",
+              "AUD",
+              "AWG",
+              "BAM",
+              "BBD",
+              "BGN",
+              "BHD",
+              "BND",
+              "BRL",
+              "BTN",
+              "BZD",
+              "CAD",
+              "CHF",
+              "CLP",
+              "CNY",
+              "COP",
+              "CRC",
+              "CZK",
+              "DKK",
+              "EGP",
+              "EUR",
+              "FJD",
+              "GBP",
+              "GHS",
+              "GTQ",
+              "GYD",
+              "HKD",
+              "HNL",
+              "HRK",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "JMD",
+              "JOD",
+              "JPY",
+              "KES",
+              "KRW",
+              "KZT",
+              "LAK",
+              "LKR",
+              "MAD",
+              "MOP",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "OMR",
+              "PEN",
+              "PGK",
+              "PHP",
+              "PLN",
+              "QAR",
+              "RON",
+              "RUB",
+              "SAR",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TTD",
+              "TWD",
+              "UAH",
+              "UGX",
+              "USD",
+              "UYU",
+              "VND",
+              "ZAR"
+            ],
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "ISO 4217 currency code for displayed prices; defaults to `USD`. Only the provider-supported codes are accepted (422 otherwise). Supported: AED, ARS, AUD, AWG, BAM, BBD, BGN, BHD, BND, BRL, BTN, BZD, CAD, CHF, CLP, CNY, COP, CRC, CZK, DKK, EGP, EUR, FJD, GBP, GHS, GTQ, GYD, HKD, HNL, HRK, HUF, IDR, ILS, INR, JMD, JOD, JPY, KES, KRW, KZT, LAK, LKR, MAD, MOP, MXN, MYR, NOK, NZD, OMR, PEN, PGK, PHP, PLN, QAR, RON, RUB, SAR, SEK, SGD, THB, TRY, TTD, TWD, UAH, UGX, USD, UYU, VND, ZAR."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "listing-availability",
+      "method": "GET",
+      "path": "/listings/{id}/availability",
+      "summary": "Read a listing's availability calendar",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{6,20}$",
+            "example": "1656449891259424709"
+          },
+          "description": "Numeric listing id (6-20 digits) from a `search-stays` result `id`."
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "example": 12
+          },
+          "description": "Optional calendar month (1-12); defaults to the current month."
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 2100,
+            "example": 2026
+          },
+          "description": "Optional calendar year; defaults to the current year."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "listing-reviews",
+      "method": "GET",
+      "path": "/listings/{id}/reviews",
+      "summary": "Read a listing's reviews",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{6,20}$",
+            "example": "1656449891259424709"
+          },
+          "description": "Numeric listing id (6-20 digits) from a `search-stays` result `id`."
+        },
+        {
+          "name": "checkin",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-10"
+          },
+          "description": "Check-in date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "checkout",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-12"
+          },
+          "description": "Check-out date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "adults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 1,
+            "example": 1
+          },
+          "description": "Adult count as an integer from 1 to 16."
+        },
+        {
+          "name": "children",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Child count as an integer from 0 to 16."
+        },
+        {
+          "name": "infants",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Infant count as an integer from 0 to 16."
+        },
+        {
+          "name": "pets",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Pet count as an integer from 0 to 16."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 24
+          },
+          "description": "Reviews per page (1-50); defaults to 24."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{1,6}$",
+            "example": "0"
+          },
+          "description": "Zero-based offset string for the next page; omit for the first page."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "AED",
+              "ARS",
+              "AUD",
+              "AWG",
+              "BAM",
+              "BBD",
+              "BGN",
+              "BHD",
+              "BND",
+              "BRL",
+              "BTN",
+              "BZD",
+              "CAD",
+              "CHF",
+              "CLP",
+              "CNY",
+              "COP",
+              "CRC",
+              "CZK",
+              "DKK",
+              "EGP",
+              "EUR",
+              "FJD",
+              "GBP",
+              "GHS",
+              "GTQ",
+              "GYD",
+              "HKD",
+              "HNL",
+              "HRK",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "JMD",
+              "JOD",
+              "JPY",
+              "KES",
+              "KRW",
+              "KZT",
+              "LAK",
+              "LKR",
+              "MAD",
+              "MOP",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "OMR",
+              "PEN",
+              "PGK",
+              "PHP",
+              "PLN",
+              "QAR",
+              "RON",
+              "RUB",
+              "SAR",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TTD",
+              "TWD",
+              "UAH",
+              "UGX",
+              "USD",
+              "UYU",
+              "VND",
+              "ZAR"
+            ],
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "ISO 4217 currency code for displayed prices; defaults to `USD`. Only the provider-supported codes are accepted (422 otherwise). Supported: AED, ARS, AUD, AWG, BAM, BBD, BGN, BHD, BND, BRL, BTN, BZD, CAD, CHF, CLP, CNY, COP, CRC, CZK, DKK, EGP, EUR, FJD, GBP, GHS, GTQ, GYD, HKD, HNL, HRK, HUF, IDR, ILS, INR, JMD, JOD, JPY, KES, KRW, KZT, LAK, LKR, MAD, MOP, MXN, MYR, NOK, NZD, OMR, PEN, PGK, PHP, PLN, QAR, RON, RUB, SAR, SEK, SGD, THB, TRY, TTD, TWD, UAH, UGX, USD, UYU, VND, ZAR."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "listing-photos",
+      "method": "GET",
+      "path": "/listings/{id}/photos",
+      "summary": "List a listing's photos",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{6,20}$",
+            "example": "1656449891259424709"
+          },
+          "description": "Numeric listing id (6-20 digits) from a `search-stays` result `id`."
+        },
+        {
+          "name": "checkin",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-10"
+          },
+          "description": "Check-in date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "checkout",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-12"
+          },
+          "description": "Check-out date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "adults",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "default": 1,
+            "example": 1
+          },
+          "description": "Adult count as an integer from 1 to 16."
+        },
+        {
+          "name": "children",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Child count as an integer from 0 to 16."
+        },
+        {
+          "name": "infants",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Infant count as an integer from 0 to 16."
+        },
+        {
+          "name": "pets",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 0,
+            "example": 0
+          },
+          "description": "Pet count as an integer from 0 to 16."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "AED",
+              "ARS",
+              "AUD",
+              "AWG",
+              "BAM",
+              "BBD",
+              "BGN",
+              "BHD",
+              "BND",
+              "BRL",
+              "BTN",
+              "BZD",
+              "CAD",
+              "CHF",
+              "CLP",
+              "CNY",
+              "COP",
+              "CRC",
+              "CZK",
+              "DKK",
+              "EGP",
+              "EUR",
+              "FJD",
+              "GBP",
+              "GHS",
+              "GTQ",
+              "GYD",
+              "HKD",
+              "HNL",
+              "HRK",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "JMD",
+              "JOD",
+              "JPY",
+              "KES",
+              "KRW",
+              "KZT",
+              "LAK",
+              "LKR",
+              "MAD",
+              "MOP",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "OMR",
+              "PEN",
+              "PGK",
+              "PHP",
+              "PLN",
+              "QAR",
+              "RON",
+              "RUB",
+              "SAR",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TTD",
+              "TWD",
+              "UAH",
+              "UGX",
+              "USD",
+              "UYU",
+              "VND",
+              "ZAR"
+            ],
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "ISO 4217 currency code for displayed prices; defaults to `USD`. Only the provider-supported codes are accepted (422 otherwise). Supported: AED, ARS, AUD, AWG, BAM, BBD, BGN, BHD, BND, BRL, BTN, BZD, CAD, CHF, CLP, CNY, COP, CRC, CZK, DKK, EGP, EUR, FJD, GBP, GHS, GTQ, GYD, HKD, HNL, HRK, HUF, IDR, ILS, INR, JMD, JOD, JPY, KES, KRW, KZT, LAK, LKR, MAD, MOP, MXN, MYR, NOK, NZD, OMR, PEN, PGK, PHP, PLN, QAR, RON, RUB, SAR, SEK, SGD, THB, TRY, TTD, TWD, UAH, UGX, USD, UYU, VND, ZAR."
+        }
+      ],
+      "body": null
+    },
+    {
+      "operationId": "listing-policies",
+      "method": "GET",
+      "path": "/listings/{id}/policies",
+      "summary": "Read a listing's policies",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{6,20}$",
+            "example": "1656449891259424709"
+          },
+          "description": "Numeric listing id (6-20 digits) from a `search-stays` result `id`."
+        },
+        {
+          "name": "checkin",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-10"
+          },
+          "description": "Check-in date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "checkout",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-06-12"
+          },
+          "description": "Check-out date in strict `YYYY-MM-DD` format."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "AED",
+              "ARS",
+              "AUD",
+              "AWG",
+              "BAM",
+              "BBD",
+              "BGN",
+              "BHD",
+              "BND",
+              "BRL",
+              "BTN",
+              "BZD",
+              "CAD",
+              "CHF",
+              "CLP",
+              "CNY",
+              "COP",
+              "CRC",
+              "CZK",
+              "DKK",
+              "EGP",
+              "EUR",
+              "FJD",
+              "GBP",
+              "GHS",
+              "GTQ",
+              "GYD",
+              "HKD",
+              "HNL",
+              "HRK",
+              "HUF",
+              "IDR",
+              "ILS",
+              "INR",
+              "JMD",
+              "JOD",
+              "JPY",
+              "KES",
+              "KRW",
+              "KZT",
+              "LAK",
+              "LKR",
+              "MAD",
+              "MOP",
+              "MXN",
+              "MYR",
+              "NOK",
+              "NZD",
+              "OMR",
+              "PEN",
+              "PGK",
+              "PHP",
+              "PLN",
+              "QAR",
+              "RON",
+              "RUB",
+              "SAR",
+              "SEK",
+              "SGD",
+              "THB",
+              "TRY",
+              "TTD",
+              "TWD",
+              "UAH",
+              "UGX",
+              "USD",
+              "UYU",
+              "VND",
+              "ZAR"
+            ],
+            "default": "USD",
+            "example": "USD"
+          },
+          "description": "ISO 4217 currency code for displayed prices; defaults to `USD`. Only the provider-supported codes are accepted (422 otherwise). Supported: AED, ARS, AUD, AWG, BAM, BBD, BGN, BHD, BND, BRL, BTN, BZD, CAD, CHF, CLP, CNY, COP, CRC, CZK, DKK, EGP, EUR, FJD, GBP, GHS, GTQ, GYD, HKD, HNL, HRK, HUF, IDR, ILS, INR, JMD, JOD, JPY, KES, KRW, KZT, LAK, LKR, MAD, MOP, MXN, MYR, NOK, NZD, OMR, PEN, PGK, PHP, PLN, QAR, RON, RUB, SAR, SEK, SGD, THB, TRY, TTD, TWD, UAH, UGX, USD, UYU, VND, ZAR."
+        }
+      ],
+      "body": null
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Kagelogic Ice Hockey example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "tournament",
+        "operation": "getIceHockeyLeagues",
+        "date": "2026-12-27"
+      },
+      "id": "ice-hockey-example",
+      "name": "Kagelogic Ice Hockey",
+      "type": "@kagelogic/n8n-nodes-ice-hockey.kagelogicIceHockey",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "kagelogicIceHockeyApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Ice Hockey API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Ice Hockey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
