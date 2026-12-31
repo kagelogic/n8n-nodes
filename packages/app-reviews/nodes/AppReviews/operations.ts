@@ -15,6 +15,9 @@ import type {
   INodeProperties,
 } from 'n8n-workflow';
 import { splitReviewsResponse } from './mapping';
+import { applyOutputMode, outputProperties } from './output';
+
+export { outputProperties };
 
 export async function stripEmptyQuery(
   this: IExecuteSingleFunctions,
@@ -37,7 +40,9 @@ export async function splitReviewsAction(
   _items: INodeExecutionData[],
   response: IN8nHttpFullResponse,
 ): Promise<INodeExecutionData[]> {
-  return splitReviewsResponse(response.body);
+  const mode = String(this.getNodeParameter('outputMode', 0) ?? 'raw');
+  const selectedFields = String(this.getNodeParameter('selectedFields', 0) ?? '');
+  return applyOutputMode(splitReviewsResponse(response.body), mode, selectedFields);
 }
 
 const appStoreOnly = { show: { operation: ['getAppStoreReviews'] } };

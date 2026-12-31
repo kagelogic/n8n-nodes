@@ -11,7 +11,12 @@ import {
   type INodeType,
   type INodeTypeDescription,
 } from 'n8n-workflow';
-import { areasProperties, operationProperty, ratesProperties } from './operations';
+import {
+  areasProperties,
+  operationProperty,
+  outputProperties,
+  ratesProperties,
+} from './operations';
 
 const KAGELOGIC_API_KEY_REGEX = /^sk_[0-9a-f]{32}_[0-9a-f]{32}\.[A-Za-z0-9_-]{43}$/;
 
@@ -62,7 +67,12 @@ export class KagelogicOngkir implements INodeType {
         Accept: 'application/json',
       },
     },
-    properties: [operationProperty, ...areasProperties, ...ratesProperties],
+    properties: [
+      operationProperty,
+      ...areasProperties,
+      ...ratesProperties,
+      ...outputProperties,
+    ],
   };
 
   methods = {

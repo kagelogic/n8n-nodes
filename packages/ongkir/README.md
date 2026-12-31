@@ -54,6 +54,10 @@ Output: one n8n item per pricing option. Each item contains the pricing fields (
 
 The service always uses its fixed supported Indonesian courier list. The list is not user-editable.
 
+## Output
+
+Choose **Raw** for the full payload, **Simplified** for up to ten scalar fields, or **Selected Fields** and provide a comma-separated top-level field list.
+
 ## Error behavior
 
 The node surfaces the Kagelogic error code and message:

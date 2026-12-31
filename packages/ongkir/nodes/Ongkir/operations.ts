@@ -15,6 +15,9 @@ import type {
   INodeProperties,
 } from 'n8n-workflow';
 import { splitAreasResponse, splitRatesResponse } from './mapping';
+import { applyOutputMode, outputProperties } from './output';
+
+export { outputProperties };
 
 export async function stripEmptyQuery(
   this: IExecuteSingleFunctions,
@@ -37,7 +40,9 @@ export async function splitAreasAction(
   _items: INodeExecutionData[],
   response: IN8nHttpFullResponse,
 ): Promise<INodeExecutionData[]> {
-  return splitAreasResponse(response.body);
+  const mode = String(this.getNodeParameter('outputMode', 0) ?? 'raw');
+  const selectedFields = String(this.getNodeParameter('selectedFields', 0) ?? '');
+  return applyOutputMode(splitAreasResponse(response.body), mode, selectedFields);
 }
 
 export async function splitRatesAction(
@@ -45,7 +50,9 @@ export async function splitRatesAction(
   _items: INodeExecutionData[],
   response: IN8nHttpFullResponse,
 ): Promise<INodeExecutionData[]> {
-  return splitRatesResponse(response.body);
+  const mode = String(this.getNodeParameter('outputMode', 0) ?? 'raw');
+  const selectedFields = String(this.getNodeParameter('selectedFields', 0) ?? '');
+  return applyOutputMode(splitRatesResponse(response.body), mode, selectedFields);
 }
 
 const areasOnly = { show: { operation: ['getAreas'] } };
