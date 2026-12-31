@@ -4,6 +4,14 @@ Read Apple App Store and Google Play reviews from [Kagelogic](https://kagelogic.
 
 This package is a thin declarative wrapper around the public Kagelogic API. It calls only `https://api.kagelogic.com/v1/app-reviews` and contains no provider logic, secrets, or runtime dependencies.
 
+## Use cases
+
+- **App review monitoring**: pull new Apple App Store and Google Play reviews into a workflow.
+- **App Store Optimization (ASO)**: analyze review themes, ratings, and version feedback.
+- **Customer feedback and app reputation**: route low-star reviews to support or alerting.
+- **Competitor review research**: compare public reviews across apps and storefronts.
+- **Review analytics**: export review data to a database, sheet, or AI agent.
+
 ## Authentication
 
 1. Create a **Kagelogic App Reviews API** credential in n8n.
