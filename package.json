@@ -1,0 +1,19 @@
+{
+  "name": "@kagelogic/n8n-nodes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official Kagelogic community nodes for n8n",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check:patterns": "node scripts/check-patterns.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

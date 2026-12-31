@@ -1,0 +1,18 @@
+{
+  "node": "@kagelogic/n8n-nodes-app-reviews.kagelogicAppReviews",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Miscellaneous"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://api.kagelogic.com/api-docs/app-reviews/"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://api.kagelogic.com/api-docs/app-reviews/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "service": "app-reviews",
+  "baseUrl": "https://api.kagelogic.com/v1/app-reviews",
+  "operationCount": 2,
+  "operations": [
+    {
+      "operationId": "get_app_store_reviews",
+      "method": "GET",
+      "path": "/get_app_store_reviews",
+      "nodeOperation": "getAppStoreReviews"
+    },
+    {
+      "operationId": "get_play_store_reviews",
+      "method": "GET",
+      "path": "/get_play_store_reviews",
+      "nodeOperation": "getPlayStoreReviews"
+    }
+  ]
+}
