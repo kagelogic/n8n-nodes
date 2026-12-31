@@ -49,6 +49,10 @@ Output: one n8n item per review with `id`, `userName`, `userUrl`, `version`, `sc
 
 Output: one n8n item per review. When a next-page token exists, it is copied onto every emitted review as `nextPaginationToken`.
 
+## Output
+
+Choose **Raw** for the full payload, **Simplified** for up to ten scalar fields, or **Selected Fields** and provide a comma-separated top-level field list.
+
 ## Error behavior
 
 The node surfaces the Kagelogic error code and message:

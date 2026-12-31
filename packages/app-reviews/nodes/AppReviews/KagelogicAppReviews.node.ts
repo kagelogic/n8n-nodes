@@ -14,6 +14,7 @@ import {
 import {
   appStoreProperties,
   operationProperty,
+  outputProperties,
   playStoreProperties,
 } from './operations';
 
@@ -70,6 +71,7 @@ export class KagelogicAppReviews implements INodeType {
       operationProperty,
       ...appStoreProperties,
       ...playStoreProperties,
+      ...outputProperties,
     ],
   };
 
