@@ -1,0 +1,101 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'app-reviews-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, for example app-reviews-v0.1.0'
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: publish-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm with provenance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Resolve package and tag version
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          SLUG=$(printf '%s' "$TAG" | sed -E 's/-v[0-9]+\.[0-9]+\.[0-9]+$//')
+          VERSION=$(printf '%s' "$TAG" | sed -E 's/.*-v([0-9]+\.[0-9]+\.[0-9]+)$/\1/')
+          DIR="packages/$SLUG"
+          test -f "$DIR/package.json" || { echo "No package at $DIR"; exit 1; }
+          PKG=$(node -p "require('./$DIR/package.json').name")
+          node -e "const p=require('./$DIR/package.json'); if (p.version !== '$VERSION') { console.error('package version '+p.version+' does not match tag $VERSION'); process.exit(1); }"
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "DIR=$DIR" >> "$GITHUB_ENV"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "Publishing $PKG@$VERSION from $DIR"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint --workspace "$PKG"
+
+      - name: Build
+        run: npm run build --workspace "$PKG"
+
+      - name: Test
+        run: npm test --workspace "$PKG"
+
+      - name: Anti-pattern gate
+        run: npm run check:patterns
+
+      - name: Runtime dependency audit
+        run: cd "$DIR" && npm ls --omit=dev
+
+      - name: Install npm 11 for the community scanner
+        run: npm install --global npm@11.21.3
+
+      - name: Community package scan
+        run: cd "$DIR" && npx --yes @n8n/scan-community-package .
+
+      - name: Tarball audit
+        run: cd "$DIR" && npm pack --dry-run
+
+      - name: Configure npm authentication
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          echo "registry=https://registry.npmjs.org/" >> "$HOME/.npmrc"
+          if [ -n "${NPM_TOKEN:-}" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> "$HOME/.npmrc"
+            echo "Using NPM_TOKEN fallback"
+          else
+            echo "No NPM_TOKEN set; relying on npm OIDC trusted publishing"
+          fi
+
+      - name: Publish
+        run: npm publish --workspace "$PKG" --provenance --access public
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: gh release create "$TAG" --generate-notes --title "$TAG"

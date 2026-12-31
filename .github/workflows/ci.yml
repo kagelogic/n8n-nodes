@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify app-reviews
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint --workspace @kagelogic/n8n-nodes-app-reviews
+
+      - name: Build
+        run: npm run build --workspace @kagelogic/n8n-nodes-app-reviews
+
+      - name: Test
+        run: npm test --workspace @kagelogic/n8n-nodes-app-reviews
+
+      - name: Anti-pattern gate
+        run: npm run check:patterns
+
+      - name: Runtime dependency audit
+        working-directory: packages/app-reviews
+        run: npm ls --omit=dev
+
+      - name: Install npm 11 for the community scanner
+        run: npm install --global npm@11.21.3
+
+      - name: Community package scan
+        working-directory: packages/app-reviews
+        run: npx --yes @n8n/scan-community-package .
+
+      - name: Tarball audit
+        working-directory: packages/app-reviews
+        run: npm pack --dry-run

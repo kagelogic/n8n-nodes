@@ -1,0 +1,50 @@
+{
+  "name": "Kagelogic App Reviews example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "operation": "getAppStoreReviews",
+        "appStoreId": "1462715669",
+        "appStoreCountry": "us",
+        "appStoreSort": "RECENT",
+        "appStorePage": 1
+      },
+      "id": "app-reviews",
+      "name": "Kagelogic App Reviews",
+      "type": "@kagelogic/n8n-nodes-app-reviews.kagelogicAppReviews",
+      "typeVersion": 1,
+      "position": [240, 0],
+      "credentials": {
+        "kagelogicAppReviewsApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic App Reviews API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic App Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
