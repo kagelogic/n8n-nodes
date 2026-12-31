@@ -9,6 +9,7 @@ Each package wraps one Kagelogic service and calls only the public Gateway REST 
 | Package | Service | Operations |
 | --- | --- | --- |
 | [`@kagelogic/n8n-nodes-app-reviews`](packages/app-reviews) | App Reviews | Apple App Store reviews, Google Play reviews |
+| [`@kagelogic/n8n-nodes-ongkir`](packages/ongkir) | Ongkir | Indonesian shipping areas, courier rates |
 
 More services are added one at a time after the previous package passes local install, endpoint proof, community-node publication, npm reinstall, and endpoint re-check.
 

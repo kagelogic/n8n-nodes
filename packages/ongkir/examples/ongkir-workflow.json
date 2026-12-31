@@ -1,0 +1,77 @@
+{
+  "name": "Kagelogic Ongkir example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "operation": "getAreas",
+        "input": "antapani"
+      },
+      "id": "ongkir-areas",
+      "name": "Kagelogic Ongkir Areas",
+      "type": "@kagelogic/n8n-nodes-ongkir.kagelogicOngkir",
+      "typeVersion": 1,
+      "position": [240, 0],
+      "credentials": {
+        "kagelogicOngkirApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Ongkir API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getRates",
+        "originAreaId": "IDNP9IDNC22IDND2064IDZ40394",
+        "destinationAreaId": "IDNP9IDNC22IDND2013IDZ40291",
+        "items": "[{\"weight\":\"1000\",\"height\":\"1\",\"length\":\"1\",\"width\":\"1\"}]"
+      },
+      "id": "ongkir-rates",
+      "name": "Kagelogic Ongkir Rates",
+      "type": "@kagelogic/n8n-nodes-ongkir.kagelogicOngkir",
+      "typeVersion": 1,
+      "position": [480, 0],
+      "credentials": {
+        "kagelogicOngkirApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Kagelogic Ongkir API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Ongkir Areas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kagelogic Ongkir Areas": {
+      "main": [
+        [
+          {
+            "node": "Kagelogic Ongkir Rates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "service": "ongkir",
+  "baseUrl": "https://api.kagelogic.com/v1/ongkir",
+  "operationCount": 2,
+  "operations": [
+    {
+      "operationId": "get-areas",
+      "method": "GET",
+      "path": "/areas",
+      "nodeOperation": "getAreas"
+    },
+    {
+      "operationId": "get-rates",
+      "method": "GET",
+      "path": "/rates",
+      "nodeOperation": "getRates"
+    }
+  ]
+}
