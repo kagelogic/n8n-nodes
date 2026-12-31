@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify app-reviews
+    name: Verify packages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,28 +30,40 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npm run lint --workspace @kagelogic/n8n-nodes-app-reviews
+        run: npm run lint --workspaces --if-present
 
       - name: Build
-        run: npm run build --workspace @kagelogic/n8n-nodes-app-reviews
+        run: npm run build --workspaces --if-present
 
       - name: Test
-        run: npm test --workspace @kagelogic/n8n-nodes-app-reviews
+        run: npm test --workspaces --if-present
 
       - name: Anti-pattern gate
         run: npm run check:patterns
 
       - name: Runtime dependency audit
-        working-directory: packages/app-reviews
-        run: npm ls --omit=dev
+        run: |
+          set -euo pipefail
+          for dir in packages/*; do
+            echo "Checking $dir"
+            (cd "$dir" && npm ls --omit=dev)
+          done
 
       - name: Install npm 11 for the community scanner
         run: npm install --global npm@11.21.3
 
       - name: Community package scan
-        working-directory: packages/app-reviews
-        run: npx --yes @n8n/scan-community-package .
+        run: |
+          set -euo pipefail
+          for dir in packages/*; do
+            echo "Scanning $dir"
+            (cd "$dir" && npx --yes @n8n/scan-community-package .)
+          done
 
       - name: Tarball audit
-        working-directory: packages/app-reviews
-        run: npm pack --dry-run
+        run: |
+          set -euo pipefail
+          for dir in packages/*; do
+            echo "Packing $dir"
+            (cd "$dir" && npm pack --dry-run)
+          done
