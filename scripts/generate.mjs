@@ -585,7 +585,7 @@ export class ${service.className}Api implements ICredentialType {
     license: "MIT",
     homepage: "https://kagelogic.com",
     keywords: [...new Set(service.keywords)],
-    author: { name: "Kagelogic", email: "support@kagelogic.com" },
+    author: { name: "Kagelogic", email: "bod@kagelogic.com" },
     repository: {
       type: "git",
       url: "git+https://github.com/kagelogic/n8n-nodes.git",
@@ -779,6 +779,7 @@ describe('${service.displayName} manifest coverage', () => {
   writeFileSync(join(packageDir, "test", "manifest.test.ts"), manifestTest);
   writeFileSync(join(packageDir, "README.md"), readme);
   writeFileSync(join(packageDir, "examples", `${slug}-workflow.json`), JSON.stringify(example, null, 2) + "\n");
+  cpSync(join(root, "LICENSE"), join(packageDir, "LICENSE"));
   console.log(`generated ${slug}: ${operations.length} operations${grouped ? `, ${resources.length} resources` : ""}`);
 }
 

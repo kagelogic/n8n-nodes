@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-travel-places",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search travel places, listings, reviews, amenities, and media through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",
@@ -40,7 +40,7 @@
   ],
   "author": {
     "name": "Kagelogic",
-    "email": "support@kagelogic.com"
+    "email": "bod@kagelogic.com"
   },
   "repository": {
     "type": "git",
