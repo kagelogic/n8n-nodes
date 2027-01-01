@@ -8,6 +8,7 @@
 import type {
   IAuthenticateGeneric,
   Icon,
+  ICredentialTestRequest,
   ICredentialType,
   INodeProperties,
 } from 'n8n-workflow';
@@ -34,5 +35,16 @@ export class KagelogicTravelPlacesApi implements ICredentialType {
   authenticate: IAuthenticateGeneric = {
     type: 'generic',
     properties: { headers: { Authorization: '=Bearer {{$credentials.apiKey}}' } },
+  };
+  test: ICredentialTestRequest = {
+    request: {
+      "method": "GET",
+      "url": "/typeahead",
+      "qs": {
+        "query": "bandung",
+        "currency": "USD",
+        "lang": "en_US"
+      }
+    },
   };
 }

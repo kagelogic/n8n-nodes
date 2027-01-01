@@ -18,7 +18,7 @@ This package is a thin declarative wrapper around the public Kagelogic API. It c
 2. Put your Kagelogic API key in the **API Key** field.
 3. Each Kagelogic package owns its own credential type; create one credential per package with the same API key. n8n does not allow a community package to reuse another package's credential.
 
-The credential dialog validates the key format only. Live authorization is checked on the first operation, so no credits are consumed when saving the credential.
+The credential test makes one live request to verify the key and consumes the service weight once.
 
 The API uses prepaid credits. Each operation is a billable request; a zero balance returns `402` and the node does not retry automatically.
 

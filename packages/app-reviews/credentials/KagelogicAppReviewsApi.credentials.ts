@@ -10,6 +10,7 @@
 import type {
   IAuthenticateGeneric,
   Icon,
+  ICredentialTestRequest,
   ICredentialType,
   INodeProperties,
 } from 'n8n-workflow';
@@ -47,4 +48,16 @@ export class KagelogicAppReviewsApi implements ICredentialType {
     },
   };
 
+  test: ICredentialTestRequest = {
+    request: {
+      method: 'GET',
+      url: '/get_app_store_reviews',
+      qs: {
+        id: '551587254',
+        country: 'id',
+        sort: 'RECENT',
+        page: '1',
+      },
+    },
+  };
 }

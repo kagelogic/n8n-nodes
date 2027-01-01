@@ -10,6 +10,7 @@
 import type {
   IAuthenticateGeneric,
   Icon,
+  ICredentialTestRequest,
   ICredentialType,
   INodeProperties,
 } from 'n8n-workflow';
@@ -43,6 +44,16 @@ export class KagelogicOngkirApi implements ICredentialType {
     properties: {
       headers: {
         Authorization: '=Bearer {{$credentials.apiKey}}',
+      },
+    },
+  };
+
+  test: ICredentialTestRequest = {
+    request: {
+      method: 'GET',
+      url: '/areas',
+      qs: {
+        input: 'antapani',
       },
     },
   };

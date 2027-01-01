@@ -12,11 +12,28 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const services = JSON.parse(readFileSync(join(root, "scripts/services.json"), "utf8"));
+const health = JSON.parse(readFileSync(join(root, "fixture/health.json"), "utf8"));
 const template = join(root, "packages/ongkir");
 const force = process.argv.includes("--force");
 
 function q(value) {
   return JSON.stringify(value);
+}
+
+// The credential test makes one real GET with proven health inputs so a saved key is verified
+// end to end; it costs the service weight once per Test click.
+function testRequestFor(slug) {
+  const entry = health.find((item) => item.slug === slug);
+  if (!entry) throw new Error(`no health fixture for ${slug}`);
+  const gets = entry.operations.filter((operation) => operation.method === "GET");
+  const candidates = gets.length > 0 ? gets : entry.operations;
+  const operation = candidates
+    .map((item) => ({ ...item, queryCount: Object.keys(item.health?.query ?? {}).length }))
+    .sort((a, b) => a.queryCount - b.queryCount)[0];
+  const request = { method: operation.method, url: operation.path };
+  if (operation.health?.query) request.qs = operation.health.query;
+  if (operation.health?.body) request.body = operation.health.body;
+  return request;
 }
 function camel(value) {
   return value
@@ -244,6 +261,7 @@ function buildPackage(service) {
     description: shortDescription(operation.summary),
     resource: resourceFor(operation.path),
   }));
+  const testRequestJson = JSON.stringify(testRequestFor(slug), null, 2).replace(/\n/g, "\n    ");
   for (const operation of operations) {
     if (operation.path === "/audio") {
       operation.name = "Download Audio";
@@ -486,7 +504,6 @@ export function shapeResponse(body: unknown, mode: string, selectedFields: strin
  */
 import {
   NodeConnectionTypes,
-  type ICredentialTestFunction,
   type INodeType,
   type INodeTypeDescription,
 } from 'n8n-workflow';
@@ -495,23 +512,6 @@ ${grouped ? "  operationProperties,\n  resourceProperty," : "  operationProperty
   parameterProperties,
   outputProperties,
 } from './operations';
-
-const KAGELOGIC_API_KEY_REGEX = /^sk_[0-9a-f]{32}_[0-9a-f]{32}\\.?[A-Za-z0-9_-]{43}$/;
-
-// Format-only test: a live REST call would consume credits on every credential save.
-const validateKagelogicApiKey: ICredentialTestFunction = async (credential) => {
-  const apiKey = credential.data?.apiKey;
-  if (typeof apiKey !== 'string' || !KAGELOGIC_API_KEY_REGEX.test(apiKey.trim())) {
-    return {
-      status: 'Error',
-      message: 'Kagelogic API key format is invalid. Copy the key from the dashboard.',
-    };
-  }
-  return {
-    status: 'OK',
-    message: 'Kagelogic API key format is valid. Live authorization is checked on the first operation.',
-  };
-};
 
 export class ${service.className} implements INodeType {
   description: INodeTypeDescription = {
@@ -529,12 +529,10 @@ export class ${service.className} implements INodeType {
     usableAsTool: true,
     inputs: [NodeConnectionTypes.Main],
     outputs: [NodeConnectionTypes.Main],
-    credentials: [{ name: ${q(credential)}, required: true, testedBy: 'validateKagelogicApiKey' }],
+    credentials: [{ name: ${q(credential)}, required: true }],
     requestDefaults: { baseURL: ${q(service.baseUrl)}, headers: { Accept: 'application/json' } },
     properties: [${grouped ? "resourceProperty, ...operationProperties" : "operationProperty"}, ...parameterProperties, ...outputProperties],
   };
-
-  methods = { credentialTest: { validateKagelogicApiKey } };
 }
 `;
 
@@ -548,6 +546,7 @@ export class ${service.className} implements INodeType {
 import type {
   IAuthenticateGeneric,
   Icon,
+  ICredentialTestRequest,
   ICredentialType,
   INodeProperties,
 } from 'n8n-workflow';
@@ -574,6 +573,9 @@ export class ${service.className}Api implements ICredentialType {
   authenticate: IAuthenticateGeneric = {
     type: 'generic',
     properties: { headers: { Authorization: '=Bearer {{$credentials.apiKey}}' } },
+  };
+  test: ICredentialTestRequest = {
+    request: ${testRequestJson},
   };
 }
 `;
@@ -688,7 +690,7 @@ ${operationRows.join("\n")}
 
 1. Create a **${service.displayName} API** credential in n8n.
 2. Paste the Kagelogic API key into the password field.
-3. The credential test checks format only; live authorization is checked on the first operation.
+3. The credential test makes one live request to verify the key and consumes the service weight once.
 
 Each package owns its own credential type. Reuse the same Kagelogic API key across packages, but create one credential per package.
 

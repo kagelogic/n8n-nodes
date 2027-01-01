@@ -17,7 +17,7 @@ Generated from the public Kagelogic OpenAPI model. This package is a thin n8n wr
 
 1. Create a **Kagelogic Text to Speech API** credential in n8n.
 2. Paste the Kagelogic API key into the password field.
-3. The credential test checks format only; live authorization is checked on the first operation.
+3. The credential test makes one live request to verify the key and consumes the service weight once.
 
 Each package owns its own credential type. Reuse the same Kagelogic API key across packages, but create one credential per package.
 

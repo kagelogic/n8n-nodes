@@ -7,7 +7,6 @@
  */
 import {
   NodeConnectionTypes,
-  type ICredentialTestFunction,
   type INodeType,
   type INodeTypeDescription,
 } from 'n8n-workflow';
@@ -17,24 +16,6 @@ import {
   outputProperties,
   ratesProperties,
 } from './operations';
-
-const KAGELOGIC_API_KEY_REGEX = /^sk_[0-9a-f]{32}_[0-9a-f]{32}\.[A-Za-z0-9_-]{43}$/;
-
-// Format-only test: a live REST call would consume credits on every credential save.
-// The first operation is the authoritative live authorization check.
-const validateKagelogicApiKey: ICredentialTestFunction = async (credential) => {
-  const apiKey = credential.data?.apiKey;
-  if (typeof apiKey !== 'string' || !KAGELOGIC_API_KEY_REGEX.test(apiKey.trim())) {
-    return {
-      status: 'Error',
-      message: 'Kagelogic API key format is invalid. Copy the key from the dashboard.',
-    };
-  }
-  return {
-    status: 'OK',
-    message: 'Kagelogic API key format is valid. Live authorization is checked on the first operation.',
-  };
-};
 
 export class KagelogicOngkir implements INodeType {
   description: INodeTypeDescription = {
@@ -58,7 +39,6 @@ export class KagelogicOngkir implements INodeType {
       {
         name: 'kagelogicOngkirApi',
         required: true,
-        testedBy: 'validateKagelogicApiKey',
       },
     ],
     requestDefaults: {
@@ -73,11 +53,5 @@ export class KagelogicOngkir implements INodeType {
       ...ratesProperties,
       ...outputProperties,
     ],
-  };
-
-  methods = {
-    credentialTest: {
-      validateKagelogicApiKey,
-    },
   };
 }

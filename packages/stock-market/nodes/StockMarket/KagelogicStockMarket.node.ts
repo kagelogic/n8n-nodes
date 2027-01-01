@@ -7,7 +7,6 @@
  */
 import {
   NodeConnectionTypes,
-  type ICredentialTestFunction,
   type INodeType,
   type INodeTypeDescription,
 } from 'n8n-workflow';
@@ -16,23 +15,6 @@ import {
   parameterProperties,
   outputProperties,
 } from './operations';
-
-const KAGELOGIC_API_KEY_REGEX = /^sk_[0-9a-f]{32}_[0-9a-f]{32}\.?[A-Za-z0-9_-]{43}$/;
-
-// Format-only test: a live REST call would consume credits on every credential save.
-const validateKagelogicApiKey: ICredentialTestFunction = async (credential) => {
-  const apiKey = credential.data?.apiKey;
-  if (typeof apiKey !== 'string' || !KAGELOGIC_API_KEY_REGEX.test(apiKey.trim())) {
-    return {
-      status: 'Error',
-      message: 'Kagelogic API key format is invalid. Copy the key from the dashboard.',
-    };
-  }
-  return {
-    status: 'OK',
-    message: 'Kagelogic API key format is valid. Live authorization is checked on the first operation.',
-  };
-};
 
 export class KagelogicStockMarket implements INodeType {
   description: INodeTypeDescription = {
@@ -50,10 +32,8 @@ export class KagelogicStockMarket implements INodeType {
     usableAsTool: true,
     inputs: [NodeConnectionTypes.Main],
     outputs: [NodeConnectionTypes.Main],
-    credentials: [{ name: "kagelogicStockMarketApi", required: true, testedBy: 'validateKagelogicApiKey' }],
+    credentials: [{ name: "kagelogicStockMarketApi", required: true }],
     requestDefaults: { baseURL: "https://api.kagelogic.com/v1/stock-market", headers: { Accept: 'application/json' } },
     properties: [operationProperty, ...parameterProperties, ...outputProperties],
   };
-
-  methods = { credentialTest: { validateKagelogicApiKey } };
 }
