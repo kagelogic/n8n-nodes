@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-tennis",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read tennis matches, players, rankings, tournaments, and stats through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

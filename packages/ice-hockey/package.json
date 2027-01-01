@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-ice-hockey",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read ice hockey matches, teams, competitions, and stats through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

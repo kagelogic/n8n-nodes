@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-stock-sfx-music",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search royalty-free stock music and sound effects through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

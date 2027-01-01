@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-app-reviews",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Read Apple App Store and Google Play app reviews for review monitoring, app-store optimization, and feedback analysis through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

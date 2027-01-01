@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-stock-photos-videos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search royalty-free stock photos and videos and resolve download links through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",
