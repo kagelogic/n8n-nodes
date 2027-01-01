@@ -38,6 +38,7 @@ export class KagelogicHandballApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/handball",
       "method": "GET",
       "url": "/leagues",
       "qs": {

@@ -50,6 +50,7 @@ export class KagelogicOngkirApi implements ICredentialType {
 
   test: ICredentialTestRequest = {
     request: {
+      baseURL: 'https://api.kagelogic.com/v1/ongkir',
       method: 'GET',
       url: '/areas',
       qs: {

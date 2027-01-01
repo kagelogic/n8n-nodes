@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-stock-svg",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Search SVG icons and collections through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

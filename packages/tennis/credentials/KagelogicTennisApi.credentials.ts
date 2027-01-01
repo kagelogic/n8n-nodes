@@ -38,6 +38,7 @@ export class KagelogicTennisApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/tennis",
       "method": "GET",
       "url": "/leagues",
       "qs": {

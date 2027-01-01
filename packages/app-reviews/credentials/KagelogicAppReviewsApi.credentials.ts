@@ -50,6 +50,7 @@ export class KagelogicAppReviewsApi implements ICredentialType {
 
   test: ICredentialTestRequest = {
     request: {
+      baseURL: 'https://api.kagelogic.com/v1/app-reviews',
       method: 'GET',
       url: '/get_app_store_reviews',
       qs: {

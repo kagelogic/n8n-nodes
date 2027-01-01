@@ -38,6 +38,7 @@ export class KagelogicTravelPlacesApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/travel-places",
       "method": "GET",
       "url": "/typeahead",
       "qs": {

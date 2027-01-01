@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-football",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read football matches, teams, seasons, tournaments, and live events through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

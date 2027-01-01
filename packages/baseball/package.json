@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-baseball",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read baseball matches, teams, competitions, and stats through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

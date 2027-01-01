@@ -38,8 +38,9 @@ export class KagelogicAirbnbApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/airbnb",
       "method": "GET",
-      "url": "/listings/{id}"
+      "url": "/listings/1656449891259424709"
     },
   };
 }

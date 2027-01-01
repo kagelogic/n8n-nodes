@@ -38,6 +38,7 @@ export class KagelogicStockMarketApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/stock-market",
       "method": "GET",
       "url": "/quotes",
       "qs": {

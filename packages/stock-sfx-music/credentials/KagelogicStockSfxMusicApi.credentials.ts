@@ -38,6 +38,7 @@ export class KagelogicStockSfxMusicApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/stock-sfx-music",
       "method": "GET",
       "url": "/search-music",
       "qs": {

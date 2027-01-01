@@ -38,6 +38,7 @@ export class KagelogicStockPhotosVideosApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/stock-photos-videos",
       "method": "GET",
       "url": "/get_photos",
       "qs": {

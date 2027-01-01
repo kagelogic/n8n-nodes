@@ -38,6 +38,7 @@ export class KagelogicIceHockeyApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/ice-hockey",
       "method": "GET",
       "url": "/leagues",
       "qs": {

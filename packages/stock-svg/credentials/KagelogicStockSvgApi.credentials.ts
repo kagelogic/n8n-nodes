@@ -38,6 +38,7 @@ export class KagelogicStockSvgApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/stock-svg",
       "method": "GET",
       "url": "/list-collections",
       "qs": {

@@ -38,6 +38,7 @@ export class KagelogicYoutubeTranscriptsApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/youtube-transcripts",
       "method": "GET",
       "url": "/transcript-languages",
       "qs": {

@@ -26,11 +26,20 @@ function testRequestFor(slug) {
   const entry = health.find((item) => item.slug === slug);
   if (!entry) throw new Error(`no health fixture for ${slug}`);
   const gets = entry.operations.filter((operation) => operation.method === "GET");
-  const candidates = gets.length > 0 ? gets : entry.operations;
-  const operation = candidates
-    .map((item) => ({ ...item, queryCount: Object.keys(item.health?.query ?? {}).length }))
-    .sort((a, b) => a.queryCount - b.queryCount)[0];
-  const request = { method: operation.method, url: operation.path };
+  const candidates = (gets.length > 0 ? gets : entry.operations)
+    .map((item) => ({
+      ...item,
+      // Path templates need their health params substituted; a literal "{id}" would 404.
+      resolvedPath: (item.path ?? "").replace(
+        /\{(\w+)\}/g,
+        (match, key) => item.health?.params?.[key] ?? match,
+      ),
+      queryCount: Object.keys(item.health?.query ?? {}).length,
+    }))
+    .filter((item) => !item.resolvedPath.includes("{"));
+  if (candidates.length === 0) throw new Error(`no resolvable health route for ${slug}`);
+  const operation = candidates.sort((a, b) => a.queryCount - b.queryCount)[0];
+  const request = { method: operation.method, url: operation.resolvedPath };
   if (operation.health?.query) request.qs = operation.health.query;
   if (operation.health?.body) request.body = operation.health.body;
   return request;
@@ -261,7 +270,11 @@ function buildPackage(service) {
     description: shortDescription(operation.summary),
     resource: resourceFor(operation.path),
   }));
-  const testRequestJson = JSON.stringify(testRequestFor(slug), null, 2).replace(/\n/g, "\n    ");
+  const testRequestJson = JSON.stringify(
+    { baseURL: service.baseUrl, ...testRequestFor(slug) },
+    null,
+    2,
+  ).replace(/\n/g, "\n    ");
   for (const operation of operations) {
     if (operation.path === "/audio") {
       operation.name = "Download Audio";

@@ -38,6 +38,7 @@ export class KagelogicFootballApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/football",
       "method": "GET",
       "url": "/live-events"
     },

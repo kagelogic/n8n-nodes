@@ -38,6 +38,7 @@ export class KagelogicTextToSpeechApi implements ICredentialType {
   };
   test: ICredentialTestRequest = {
     request: {
+      "baseURL": "https://api.kagelogic.com/v1/text-to-speech",
       "method": "GET",
       "url": "/languages"
     },

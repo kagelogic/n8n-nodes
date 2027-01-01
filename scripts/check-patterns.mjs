@@ -111,6 +111,20 @@ for (const slug of readdirSync(packagesDir)) {
   if (!credentialText.includes('Bearer {{$credentials')) {
     fail(credentialFiles[0], 'credential must inject a Bearer token');
   }
+  if (!credentialText.includes('test: ICredentialTestRequest')) {
+    fail(credentialFiles[0], 'credential must declare a test request for the Creator Portal');
+  }
+  // A credential test request is standalone: without a base URL n8n builds a relative URL and
+  // fails with "Invalid URL".
+  if (!credentialText.includes('baseURL')) {
+    fail(credentialFiles[0], 'credential test request must declare the service baseURL');
+  }
+  const testUrl = /url"?\s*:\s*(['"])([^'"]+)\1/.exec(
+    credentialText.split('test: ICredentialTestRequest')[1] ?? '',
+  )?.[2];
+  if (testUrl === undefined || testUrl.includes('{')) {
+    fail(credentialFiles[0], 'credential test URL must be a literal path without placeholders');
+  }
 
   const manifestPath = sources.find((file) => file.endsWith('manifest.json'));
   if (manifestPath === undefined) {
