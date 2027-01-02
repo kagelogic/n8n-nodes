@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-text-to-speech",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Generate MP3 voiceovers and list voices through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

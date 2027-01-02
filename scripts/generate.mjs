@@ -333,9 +333,20 @@ function buildPackage(service) {
       "}",
     ].join("\n") ];
 
-  const parameterProperties = operations.flatMap((operation) =>
-    (operation.parameters ?? []).map((parameter) => parameterProperty(service, operation, parameter, grouped)),
-  );
+  const parameterProperties = operations.flatMap((operation) => {
+    // Request-body fields (OpenAPI requestBody) are first-class node parameters: n8n's declarative
+    // routing sends them as the JSON body. Without this, POST operations such as text-to-speech
+    // generate cannot supply their required body and always fail validation.
+    const bodyParameters = Object.entries(operation.body?.properties ?? {}).map(([name, schema]) => ({
+      name,
+      in: "body",
+      required: (operation.body.required ?? []).includes(name),
+      schema,
+    }));
+    return [...bodyParameters, ...(operation.parameters ?? [])].map((parameter) =>
+      parameterProperty(service, operation, parameter, grouped),
+    );
+  });
 
   const operationsTs = `/**
  * @purpose Declarative operation, parameter, and response-shaping definitions for ${service.displayName}.

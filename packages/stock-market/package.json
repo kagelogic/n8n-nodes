@@ -1,6 +1,6 @@
 {
   "name": "@kagelogic/n8n-nodes-stock-market",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Read stock quotes, charts, company summaries, analyst views, financials, and news through the Kagelogic API",
   "license": "MIT",
   "homepage": "https://kagelogic.com",

@@ -111,6 +111,28 @@ export const operationProperty: INodeProperties =
 
 export const parameterProperties: INodeProperties[] = [
 {
+  displayName: "Voice ID",
+  name: "voice_id",
+  type: "string",
+  required: true,
+  default: "",
+  placeholder: "e.g. v1_ab12cd34ef56",
+  description: "Opaque voice ID from the List Voices For A Language result",
+  displayOptions: { show: { operation: ["generateSpeech"] } },
+  routing: { send: { type: "body", property: "voice_id" } },
+},
+{
+  displayName: "Text",
+  name: "text",
+  type: "string",
+  required: true,
+  default: "",
+  placeholder: "e.g. Hello from the text to speech service.",
+  description: "Plain text to synthesize, 1-2500 characters",
+  displayOptions: { show: { operation: ["generateSpeech"] } },
+  routing: { send: { type: "body", property: "text" } },
+},
+{
   displayName: "Language Code",
   name: "language_code",
   type: "string",

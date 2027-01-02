@@ -157,7 +157,8 @@ export const parameterProperties: INodeProperties[] = [
   displayName: "Limit",
   name: "limit",
   type: "number",
-  default: 50,
+  // eslint-disable-next-line n8n-nodes-base/node-param-default-wrong-for-limit -- the Gateway caps limit at 12, so n8n's 50 default is rejected with 422
+  default: 8,
   typeOptions: { minValue: 1, maxValue: 12 },
   description: 'Max number of results to return',
   displayOptions: { show: { operation: ["searchStocks"] } },
