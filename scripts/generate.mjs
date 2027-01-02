@@ -150,6 +150,10 @@ const resourceLabels = {
 
 function parameterProperty(service, operation, parameter, grouped) {
   const name = parameter.name;
+  // n8n's limit lint rules force a default of 50 and would rewrite a contract-valid default. The
+  // Gateway rejects limits above 12, so the node parameter is named maxResults while the query key
+  // stays limit; this keeps the published default from being autofixed into an invalid one.
+  const nodeName = name === "limit" && parameter.in === "query" ? "maxResults" : name;
   const schema = parameter.schema ?? {};
   const required = Boolean(parameter.required);
   const type = schemaType(schema, required);
@@ -165,7 +169,7 @@ function parameterProperty(service, operation, parameter, grouped) {
   const lines = [
     "{",
     `  displayName: ${q(displayName)},`,
-    `  name: ${q(name)},`,
+    `  name: ${q(nodeName)},`,
     `  type: ${q(type)},`,
   ];
   if (parameter.in === "path") lines.push("  required: true,", `  default: ${q(defaultValue(schema, "string"))},`);
@@ -199,7 +203,7 @@ function parameterProperty(service, operation, parameter, grouped) {
   } else {
     const send = [
       `type: ${q(parameter.in === "body" ? "body" : "query")}`,
-      `property: ${q(parameter.in === "body" ? name : name)}`,
+      `property: ${q(name)}`,
     ];
     if (!required && (type === "string" || type === "json")) {
       send.push(`value: ${q("={{$value || undefined}}")}`);
